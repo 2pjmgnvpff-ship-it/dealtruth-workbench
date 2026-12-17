@@ -2,7 +2,7 @@
 
 > **一句话定位**：架设在 CRM（静态结果账本）与飞书（无状态沟通流）之间的 **B2B 商机实证裁决层与跨角色变更协同中枢（System of Action & Evidence）**，做 AE 的**销冠副驾驶，而非数字纪委**。  
 > **数据基准快照**：`2026-11-18T18:00:00+08:00`（9 客户 / 10 商机 / 297.2 万元管道：正式报价 105.2 万、客户已接受 0.0 万；次日 `11-19` 为主线 `OPP-101` 复盘日）  
-> **代码仓库与在线演示**：GitHub `https://github.com/2pjmgnvpff-ship-it/dealtruth-workbench` ｜ 线上演示：`[待 Vercel 上线回填]` ｜ 一页产品说明：[`PDF`](./docs/一页产品说明.pdf) · [`HTML`](./docs/一页产品说明.html) · [`Markdown`](./docs/一页产品说明.md)
+> **代码仓库与在线演示**：GitHub `https://github.com/2pjmgnvpff-ship-it/dealtruth-workbench` ｜ **线上直达演示**：https://dealtruth-workbench.onrender.com （内置免 Key 三层真模型容灾 + 东京 Turso 云持久化；Render 免费实例闲置 15 分钟休眠，首次打开约 30–50 秒冷启动后全程秒开） ｜ 一页产品说明：[`PDF`](./docs/一页产品说明.pdf) · [`HTML`](./docs/一页产品说明.html) · [`Markdown`](./docs/一页产品说明.md)
 
 ---
 
@@ -58,28 +58,24 @@ npm run dev
 - **通道 1 `antigravity-cli`（本机免 Key 直连）**：`.env.example` 中 `AGY_CLI_PATH` 默认留空，服务端自动探测 `PATH` 与 `~/.local/bin/agy`，默认调用 `gemini-4-hydrogen-low`，零个人路径泄露。
 - **通道 2 `openai-compatible`（通用云端模型）**：支持 DeepSeek / OpenAI / 通义 / Gemini OpenAI-Compatible 端点 / OpenRouter；可在 `.env.local` 配置，或直接在前端 `⌘.` 抽屉临时输入（仅暂存浏览器 `sessionStorage` 透传代理，绝不落盘、绝不写日志），支持一键连通测试。
 
-### 2. Vercel + Turso 云端一键部署
+### 2. Render / Vercel / Docker + Turso 云端一键部署
 
-代码已完成 Vercel Serverless 兼容加固：
-- **只读文件系统安全兜底**：`src/lib/db/client.ts` 在未配置 `DATABASE_URL` 且命中 `VERCEL` 环境变量（或本地 `data/` 不可写）时，自动安全回退至 `file:/tmp/dealtruth-workbench.db` 并建齐 9 张表（0 `EROFS` 报错）；
-- **长耗时真模型 SSE 不断流**：4 条核心推理/探测路由（`playbook` / `ingest-change` / `audit` / `test-connection`）均已声明 `export const maxDuration = 60;`。
+当前线上演示已部署于 **Render 新加坡节点 + 东京 Turso 云数据库**（`https://dealtruth-workbench.onrender.com`），并同时提供 `render.yaml` Blueprint、`Dockerfile` 与 Vercel Serverless 兼容加固：
+- **免 Key 三层真模型容灾**：支持主通道 `DEMO_LLM_*` 与两级自动容灾（`FALLBACK_LLM_*`、`FALLBACK2_LLM_*`），自动为思考型模型收紧思考预算；
+- **云地同源持久化**：默认连接 Turso `libsql://`（关页重开零丢失、按 `dt_ws_id` 多评审隔离）；未配置 `DATABASE_URL` 且位于只读文件系统时自动安全回退 `/tmp/dealtruth-workbench.db`（0 `EROFS` 报错）；
+- **长耗时真模型 SSE 不断流**：原生支持 `Cache-Control: no-cache, no-transform`、`X-Accel-Buffering: no` 与 8 秒心跳，并在 4 条推理路由声明 `export const maxDuration = 60;`。
 
-**推荐生产部署步骤（Vercel + Turso）**：
-
-1. 在 [Turso](https://turso.tech) 创建一个免费数据库，获取 `DATABASE_URL`（`libsql://<your-db>.turso.io`）与 `TURSO_AUTH_TOKEN`；
-2. 在 Vercel 导入仓库 `2pjmgnvpff-ship-it/dealtruth-workbench`（Framework Preset 自动识别为 Next.js）；
-3. 在 Vercel Project Settings → Environment Variables 中配置：
+**一键部署配置变量（Render / Vercel / Docker 通用）**：
 
 | 变量名 | 说明 | 云端推荐值 |
 | :--- | :--- | :--- |
-| `DATABASE_URL` | Turso 数据库地址（留空则自动回退 `/tmp` 临时库） | `libsql://<your-db>.turso.io` |
+| `DATABASE_URL` | Turso 数据库地址（留空则自动回退本地/临时 SQLite） | `libsql://<your-db>.turso.io` |
 | `TURSO_AUTH_TOKEN` | Turso 访问令牌（与上方配套） | `<your-turso-token>` |
 | `LLM_DEFAULT_PROVIDER` | 默认真模型网关通道 | `openai-compatible` |
-| `DEMO_LLM_BASE_URL` | 兼容 OpenAI 协议的推理端点 | 如 `https://api.deepseek.com/v1` 或 Gemini 兼容端点 |
-| `DEMO_LLM_API_KEY` | 服务端默认演示 Key（可留空由评审在前端 `⌘.` 自填） | `<your-api-key>` |
-| `DEMO_LLM_MODEL` | 默认模型名 | 如 `deepseek-chat` / `gemini-3.1-flash-lite-preview` |
-
-4. 点击 Deploy，上线后即可在公网直接访问并支持多评审独立会话隔离（`dt_ws_id`）。
+| `DEMO_LLM_BASE_URL` | 主力 OpenAI 兼容端点 | 如 `https://openrouter.ai/api/v1` |
+| `DEMO_LLM_API_KEY` | 服务端默认演示 Key（也可由评审在前端 `⌘.` 自填） | `<your-api-key>` |
+| `DEMO_LLM_MODEL` | 主力模型名 | 如 `z-ai/glm-5.3:free` / `gemini-3-flash-preview` |
+| `FALLBACK_LLM_*` / `FALLBACK2_LLM_*` | 可选 L2 / L3 自动容灾备用端点、模型与 Key | 主通道限流或超时时自动无缝切换 |
 
 ### 3. 常用开发与验证命令
 

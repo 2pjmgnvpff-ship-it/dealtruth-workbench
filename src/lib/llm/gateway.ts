@@ -426,32 +426,47 @@ export async function testLlmConnection(
   reply_preview: string;
   message: string;
 }> {
-  const res = await callRawProvider({
-    systemPrompt: '你是连通性探测助手。请只返回一个严格 JSON 对象：{"ok":true,"status":"connected"}',
-    userPrompt: '请立即返回 {"ok":true,"status":"connected"}',
-    config,
-    temperature: 0,
-    timeoutMs: config.provider === 'antigravity-cli' ? 45000 : 15000,
-    signal,
-  });
+  const candidates = [config, ...resolveBackupLlmConfigs(config)];
+  let lastError: unknown = null;
 
-  // 确认至少有有效内容返回
-  let replyPreview = res.rawText.trim().slice(0, 120);
-  try {
-    const parsed = extractJsonFromLlmText(res.rawText);
-    replyPreview = JSON.stringify(parsed);
-  } catch {
-    // 连通探测只要真模型成功回复即算连通
+  for (let i = 0; i < candidates.length; i += 1) {
+    const candidate = candidates[i];
+    try {
+      const res = await callRawProvider({
+        systemPrompt: '你是连通性探测助手。请只返回一个严格 JSON 对象：{"ok":true,"status":"connected"}',
+        userPrompt: '请立即返回 {"ok":true,"status":"connected"}',
+        config: candidate,
+        temperature: 0,
+        timeoutMs: candidate.provider === 'antigravity-cli' ? 45000 : 15000,
+        signal,
+      });
+
+      let replyPreview = res.rawText.trim().slice(0, 120);
+      try {
+        const parsed = extractJsonFromLlmText(res.rawText);
+        replyPreview = JSON.stringify(parsed);
+      } catch {
+        // 连通探测只要真模型成功回复即算连通
+      }
+
+      const switchedNote = i > 0 ? `（主通道限流，已自动切至备用通道）` : '';
+      return {
+        ok: true,
+        provider: res.provider,
+        model_name: res.modelName,
+        latency_ms: res.latencyMs,
+        prompt_tokens: res.promptTokens,
+        completion_tokens: res.completionTokens,
+        reply_preview: replyPreview,
+        message: `真模型连通成功${switchedNote}（${res.provider} / ${res.modelName}，耗时 ${res.latencyMs} ms）`,
+      };
+    } catch (err) {
+      if (err instanceof LlmGatewayError && err.code === 'REQUEST_ABORTED') {
+        throw err;
+      }
+      lastError = err;
+    }
   }
 
-  return {
-    ok: true,
-    provider: res.provider,
-    model_name: res.modelName,
-    latency_ms: res.latencyMs,
-    prompt_tokens: res.promptTokens,
-    completion_tokens: res.completionTokens,
-    reply_preview: replyPreview,
-    message: `真模型连通成功（${res.provider} / ${res.modelName}，耗时 ${res.latencyMs} ms）`,
-  };
+  throw lastError;
 }
