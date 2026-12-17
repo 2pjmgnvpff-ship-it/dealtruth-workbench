@@ -3,7 +3,7 @@ import type { LlmProviderType } from '../types';
 import {
   callRawProvider,
   LlmGatewayError,
-  resolveBackupLlmConfig,
+  resolveBackupLlmConfigs,
   type RawProviderCallResult,
   type ResolvedLlmConfig,
 } from './providers';
@@ -270,6 +270,13 @@ export async function invokeStructuredLlm<T>(
 
   checkWorkspaceRateLimit(workspaceId, config);
 
+  const backupConfigs = resolveBackupLlmConfigs(config);
+  const overallStartMs = Date.now();
+  // 在 Vercel Serverless 60s 预算下，若有云端备用通道则为主通道留足切换余量
+  const hasCloudBackup = backupConfigs.some((b) => b.provider === 'openai-compatible');
+  const primaryTimeoutMs =
+    params.timeoutMs ?? (config.provider === 'openai-compatible' ? (hasCloudBackup ? 36000 : 48000) : undefined);
+
   let primaryError: LlmGatewayError | null = null;
 
   try {
@@ -281,7 +288,7 @@ export async function invokeStructuredLlm<T>(
       postValidate: params.postValidate,
       maxRetries,
       temperature: params.temperature,
-      timeoutMs: params.timeoutMs,
+      timeoutMs: primaryTimeoutMs,
       signal: params.signal,
     });
 
@@ -326,9 +333,21 @@ export async function invokeStructuredLlm<T>(
           });
   }
 
-  // L2：若配置了备用 Provider，尝试自动切换
-  const backupConfig = resolveBackupLlmConfig(config);
-  if (backupConfig && !params.signal?.aborted) {
+  // L2 / L3：若配置了备用 Provider（如 FALLBACK_LLM_* / FALLBACK2_LLM_*），依次在剩余总预算内无缝自动切换
+  let cumulativeLatencyMs = primaryError.latencyMs || Date.now() - overallStartMs;
+  for (let idx = 0; idx < backupConfigs.length; idx += 1) {
+    if (params.signal?.aborted) break;
+    const backupConfig = backupConfigs[idx];
+    const elapsedTotalMs = Date.now() - overallStartMs;
+    const remainingBudgetMs = 54000 - elapsedTotalMs;
+    if (process.env.VERCEL && remainingBudgetMs < 8000) {
+      break;
+    }
+    const hopTimeoutMs =
+      params.timeoutMs ??
+      (backupConfig.provider === 'openai-compatible'
+        ? Math.max(12000, Math.min(36000, process.env.VERCEL ? remainingBudgetMs : 42000))
+        : undefined);
     try {
       const backupRes = await runWithL1RepairRetry({
         systemPrompt: params.systemPrompt,
@@ -336,22 +355,22 @@ export async function invokeStructuredLlm<T>(
         schema: params.schema,
         config: backupConfig,
         postValidate: params.postValidate,
-        maxRetries: 1,
+        maxRetries: idx === backupConfigs.length - 1 ? 1 : 0,
         temperature: params.temperature,
-        timeoutMs: params.timeoutMs,
+        timeoutMs: hopTimeoutMs,
         signal: params.signal,
       });
 
       return {
         data: backupRes.data,
         executionMode: 'LIVE_LLM',
-        provider: `${backupRes.rawResult.provider} (switched from ${primaryError.provider})`,
+        provider: `${backupRes.rawResult.provider} (switched from ${primaryError.modelName})`,
         modelName: backupRes.rawResult.modelName,
-        latencyMs: primaryError.latencyMs + backupRes.totalLatencyMs,
+        latencyMs: cumulativeLatencyMs + backupRes.totalLatencyMs,
         promptTokens: backupRes.totalPromptTokens,
         completionTokens: backupRes.totalCompletionTokens,
-        retryCount: backupRes.retryCount + 1,
-        providerSwitchedFrom: primaryError.provider,
+        retryCount: backupRes.retryCount + idx + 1,
+        providerSwitchedFrom: `${primaryError.provider}:${primaryError.modelName}`,
         status: 'SUCCESS',
         errorMessage: null,
       };
@@ -359,7 +378,8 @@ export async function invokeStructuredLlm<T>(
       if (backupErr instanceof LlmGatewayError && backupErr.code === 'REQUEST_ABORTED') {
         throw backupErr;
       }
-      // 备用通道亦失败，继续落入 L3 / L4
+      cumulativeLatencyMs += backupErr instanceof LlmGatewayError ? backupErr.latencyMs : 0;
+      // 当前备用通道亦失败，继续尝试下一跳或落入 L3 / L4
     }
   }
 

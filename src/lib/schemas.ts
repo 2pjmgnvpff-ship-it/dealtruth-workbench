@@ -528,7 +528,7 @@ export const Agent2PlaybookLlmOutputSchema = z.object({
 export const Agent3ChangeLlmOutputSchema = z.object({
   routing: z.object({
     target_opportunity_id: z.string().min(1),
-    confidence: z.number().min(0).max(1),
+    confidence: z.coerce.number().min(0).max(1),
     decision: z.enum(['MATCHED_CURRENT', 'CROSS_OPP_BLOCKED', 'AMBIGUOUS_NEED_CONFIRM']),
     matched_signals: z.array(z.string()),
     cross_deal_warning: z.string().nullable().optional(),
@@ -567,7 +567,10 @@ export const Agent3ChangeLlmOutputSchema = z.object({
   client_waiting_items: z
     .array(
       z.object({
-        person_id: z.string().min(1),
+        person_id: z.preprocess(
+          (val) => (typeof val === 'string' && val.trim() ? val.trim() : 'CLIENT-PENDING'),
+          z.string().min(1)
+        ),
         person_name: z.string().min(1),
         role: z.string().min(1),
         waiting_for_result: z.string().min(1),

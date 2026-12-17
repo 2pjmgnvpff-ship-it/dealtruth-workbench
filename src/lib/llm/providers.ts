@@ -228,53 +228,78 @@ export function resolveLlmConfigFromRequest(
   };
 }
 
-export function resolveBackupLlmConfig(primary: ResolvedLlmConfig): ResolvedLlmConfig | null {
+export function resolveBackupLlmConfigs(primary: ResolvedLlmConfig): ResolvedLlmConfig[] {
   // 用户显式传入自定义 OpenAI 配置时，不静默切走（确保 401/错误态清晰暴露给评审）
-  if (primary.isCustomUserConfig) return null;
+  if (primary.isCustomUserConfig) return [];
 
-  const fbProviderEnv = process.env.FALLBACK_LLM_PROVIDER?.trim();
-  const fbApiKey = process.env.FALLBACK_LLM_API_KEY?.trim() || '';
-  const fbBaseUrl = process.env.FALLBACK_LLM_BASE_URL?.trim() || '';
-  const fbModel = process.env.FALLBACK_LLM_MODEL?.trim() || '';
+  const backups: ResolvedLlmConfig[] = [];
+  const seenKey = new Set<string>([
+    primary.provider === 'antigravity-cli'
+      ? `agy:${primary.agyModel}`
+      : `oai:${primary.baseUrl}|${primary.model}`,
+  ]);
 
-  if (fbProviderEnv === 'openai-compatible' && fbApiKey && fbBaseUrl) {
-    return {
-      ...primary,
-      provider: 'openai-compatible',
-      baseUrl: fbBaseUrl,
-      model: fbModel || 'deepseek-chat',
-      apiKey: fbApiKey,
-      isCustomUserConfig: false,
-    };
+  const pushUnique = (cfg: ResolvedLlmConfig) => {
+    const sig =
+      cfg.provider === 'antigravity-cli'
+        ? `agy:${cfg.agyModel}`
+        : `oai:${cfg.baseUrl}|${cfg.model}`;
+    if (seenKey.has(sig)) return;
+    seenKey.add(sig);
+    backups.push(cfg);
+  };
+
+  // L2 / L3 云端备用通道：FALLBACK_LLM_* 与可选 FALLBACK2_LLM_*
+  const fallbackPrefixes = ['FALLBACK_LLM', 'FALLBACK2_LLM'] as const;
+  for (const prefix of fallbackPrefixes) {
+    const fbProviderEnv = process.env[`${prefix}_PROVIDER`]?.trim();
+    const fbApiKey = process.env[`${prefix}_API_KEY`]?.trim() || '';
+    const fbBaseUrl = process.env[`${prefix}_BASE_URL`]?.trim() || '';
+    const fbModel = process.env[`${prefix}_MODEL`]?.trim() || '';
+
+    if ((!fbProviderEnv || fbProviderEnv === 'openai-compatible') && fbApiKey && fbBaseUrl) {
+      pushUnique({
+        ...primary,
+        provider: 'openai-compatible',
+        baseUrl: fbBaseUrl,
+        model: fbModel || 'deepseek-chat',
+        apiKey: fbApiKey,
+        isCustomUserConfig: false,
+      });
+    }
   }
 
-  // 主通道为 agy 时，若服务端配了 DEMO_LLM_API_KEY，则可作为 L2 备用通道
+  // 主通道为 agy 时，若服务端配了 DEMO_LLM_API_KEY，则可作为备用通道
   if (primary.provider === 'antigravity-cli' && process.env.DEMO_LLM_API_KEY?.trim()) {
-    return {
+    pushUnique({
       ...primary,
       provider: 'openai-compatible',
       baseUrl: process.env.DEMO_LLM_BASE_URL?.trim() || 'https://api.deepseek.com/v1',
       model: process.env.DEMO_LLM_MODEL?.trim() || 'deepseek-chat',
       apiKey: process.env.DEMO_LLM_API_KEY.trim(),
       isCustomUserConfig: false,
-    };
+    });
   }
 
-  // 主通道为服务端默认 openai-compatible 时，若本机 agy 可用，则可作为 L2 备用通道
+  // 主通道为服务端默认 openai-compatible 时，若本机 agy 可用，则可作为备用通道
   if (primary.provider === 'openai-compatible') {
     const agy = resolveAgyCliPath();
     if (agy.available) {
-      return {
+      pushUnique({
         ...primary,
         provider: 'antigravity-cli',
         agyCliPath: agy.cliPath,
         agyModel: process.env.AGY_DEFAULT_MODEL?.trim() || 'gemini-4-hydrogen-low',
         isCustomUserConfig: false,
-      };
+      });
     }
   }
 
-  return null;
+  return backups;
+}
+
+export function resolveBackupLlmConfig(primary: ResolvedLlmConfig): ResolvedLlmConfig | null {
+  return resolveBackupLlmConfigs(primary)[0] ?? null;
 }
 
 interface AgyEnvelope {
@@ -594,9 +619,37 @@ export async function callOpenAiCompatible(params: {
     });
   }
 
-  const timeoutMs = params.timeoutMs ?? 25000;
+  const timeoutMs = params.timeoutMs ?? 42000;
 
-  const doFetch = async (useJsonObjectFormat: boolean) => {
+  // 对推理/思考型模型自动收紧思考档，防止在云端 Serverless 60s 红线内超时
+  const buildReasoningPatch = (): Record<string, unknown> => {
+    const lowUrl = endpoint.toLowerCase();
+    const lowModel = model.toLowerCase();
+    if (lowUrl.includes('openrouter.ai')) {
+      if (/(glm-5|gemini-3|gemini-4|deepseek-r1|deepseek-v4|thinking)/i.test(lowModel)) {
+        return { reasoning: { effort: 'low' } };
+      }
+      return {};
+    }
+    if (lowUrl.includes('generativelanguage.googleapis.com')) {
+      if (/(gemini-3|gemini-4)/i.test(lowModel) && !lowModel.includes('lite')) {
+        return { reasoning_effort: 'low' };
+      }
+      return {};
+    }
+    if (lowUrl.includes('openuncensored.com')) {
+      if (/(glm-5|thinking)/i.test(lowModel)) {
+        return { reasoning_effort: 'low' };
+      }
+      return {};
+    }
+    return {};
+  };
+
+  const reasoningPatch = buildReasoningPatch();
+  const hasReasoningPatch = Object.keys(reasoningPatch).length > 0;
+
+  const doFetch = async (useJsonObjectFormat: boolean, useReasoningPatch: boolean) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     const onExternalAbort = () => controller.abort();
@@ -615,17 +668,23 @@ export async function callOpenAiCompatible(params: {
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
         ],
+        ...(useReasoningPatch ? reasoningPatch : {}),
       };
       if (useJsonObjectFormat) {
         payload.response_format = { type: 'json_object' };
       }
 
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${effectiveKey}`,
+      };
+      if (endpoint.toLowerCase().includes('openrouter.ai')) {
+        headers['X-Title'] = 'DealTruth Workbench';
+      }
+
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${effectiveKey}`,
-        },
+        headers,
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
@@ -640,18 +699,25 @@ export async function callOpenAiCompatible(params: {
   };
 
   try {
-    let { res, text } = await doFetch(true);
+    let useJsonFormat = true;
+    let useReasoning = hasReasoningPatch;
+    let { res, text } = await doFetch(useJsonFormat, useReasoning);
 
-    // 部分中转站/模型不支持 response_format: json_object，自动降级为无该字段重试一次
-    if (res.status === 400 && /response_format|json_object/i.test(text)) {
-      ({ res, text } = await doFetch(false));
+    // 部分中转站/模型不支持 response_format 或 reasoning 参数，自动剥离无损降级重试
+    if (res.status === 400 && /response_format|json_object/i.test(text) && useJsonFormat) {
+      useJsonFormat = false;
+      ({ res, text } = await doFetch(useJsonFormat, useReasoning));
+    }
+    if (res.status === 400 && /reasoning|reasoning_effort/i.test(text) && useReasoning) {
+      useReasoning = false;
+      ({ res, text } = await doFetch(useJsonFormat, useReasoning));
     }
 
     const latencyMs = Date.now() - startMs;
 
     if (!res.ok) {
       const safeExcerpt = text
-        .replace(/sk-[a-zA-Z0-9_-]{8,}/g, 'sk-***')
+        .replace(/(?:sk-|ou-|AIza)[a-zA-Z0-9_-]{8,}/g, '***')
         .slice(0, 240);
 
       if (res.status === 401 || res.status === 403) {
@@ -747,7 +813,7 @@ export async function callOpenAiCompatible(params: {
 
     throw new LlmGatewayError({
       code: 'OPENAI_HTTP_ERROR',
-      message: `无法连接模型端点：${e.message.replace(/sk-[a-zA-Z0-9_-]{8,}/g, 'sk-***')}`,
+      message: `无法连接模型端点：${e.message.replace(/(?:sk-|ou-|AIza)[a-zA-Z0-9_-]{8,}/g, '***')}`,
       httpStatus: 502,
       provider: 'openai-compatible',
       modelName: model,
