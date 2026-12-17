@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DealTruth｜AI 商机实证协同工作台 — 一页产品说明（V4 终版）</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    :root {
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --ink-muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --bg-canvas: #eceef2;
+      --bg-paper: #ffffff;
+      --bg-subtle: #f8fafc;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-line: #bfdbfe;
+      --emerald: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-line: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-line: #fde68a;
+      --crimson: #b91c1c;
+      --crimson-bg: #fef2f2;
+      --crimson-line: #fecaca;
+      --indigo: #4338ca;
+      --indigo-bg: #eef2ff;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen preview chrome */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 210mm;
+      margin: 14px auto 10px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .toolbar-btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .toolbar-btn:hover {
+      background: #1e293b;
+    }
+
+    /* Authentic A4 Sheet on screen */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px;
+      padding: 12mm;
+      background: var(--bg-paper);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.06);
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+
+    /* Typography helpers */
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.91em;
+      letter-spacing: -0.01em;
+    }
+
+    .code-chip {
+      font-family: var(--font-mono);
+      font-size: 6.6pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 0.5pt solid #cbd5e1;
+      border-radius: 2pt;
+      padding: 0 2pt;
+      white-space: nowrap;
+    }
+
+    a.repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Header / Masthead */
+    .header-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4mm;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 4mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 1.5pt solid var(--ink);
+    }
+
+    .masthead-main {
+      flex: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 4.5pt;
+      font-family: var(--font-mono);
+      font-size: 6.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.8mm;
+    }
+
+    .eyebrow-dot {
+      width: 4.5pt;
+      height: 4.5pt;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .title {
+      font-size: 14.5pt;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .title-sep {
+      color: #94a3b8;
+      font-weight: 400;
+      margin: 0 3pt;
+    }
+
+    .subtitle {
+      margin-top: 1mm;
+      font-size: 7.75pt;
+      line-height: 1.36;
+      color: var(--ink-2);
+    }
+
+    .subtitle strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .repo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6pt;
+      padding: 0.85mm 2.2mm;
+      background: var(--bg-subtle);
+      border: 0.5pt solid var(--line-strong);
+      border-left: 2pt solid var(--accent);
+      border-radius: 2.5pt;
+      font-size: 6.45pt;
+      line-height: 1.28;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .repo-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4pt;
+    }
+
+    .repo-bar-label {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .repo-sep {
+      color: #cbd5e1;
+    }
+
+    .masthead-meta {
+      width: 55mm;
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      border: 0.6pt solid var(--line-strong);
+      border-radius: 3.5pt;
+      padding: 1.6mm 2.3mm;
+      font-size: 6.6pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 4pt;
+      border-bottom: 0.5pt dashed var(--line);
+      padding-bottom: 0.55mm;
+      margin-bottom: 0.55mm;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .meta-k {
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .meta-v {
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .meta-verified {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Executive KPI Ribbon */
+    .kpi-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.3mm;
+    }
+
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 0.6pt solid var(--line);
+      border-top: 1.5pt solid var(--accent);
+      border-radius: 3pt;
+      padding: 1.3mm 1.85mm;
+    }
+
+    .kpi-card.crimson { border-top-color: var(--crimson); }
+    .kpi-card.emerald { border-top-color: var(--emerald); }
+    .kpi-card.slate { border-top-color: var(--ink); }
+
+    .kpi-num {
+      font-size: 9pt;
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .kpi-label {
+      margin-top: 0.5mm;
+      font-size: 6.45pt;
+      line-height: 1.3;
+      color: var(--ink-muted);
+    }
+
+    /* Main 2-column grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      gap: 3.6mm;
+      flex: 1 0 auto;
+      align-items: stretch;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.8mm;
+    }
+
+    /* Section block */
+    .sec {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35mm;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 4pt;
+      padding-bottom: 0.85mm;
+      border-bottom: 0.8pt solid var(--line-strong);
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 6.5pt;
+      font-weight: 700;
+      color: #fff;
+      background: var(--ink);
+      padding: 0.6pt 3pt;
+      border-radius: 2pt;
+      line-height: 1.2;
+    }
+
+    .sec-title {
+      font-size: 8.55pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .sec-tag {
+      margin-left: auto;
+      font-size: 6.05pt;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 0.5pt solid var(--accent-line);
+      border-radius: 999px;
+      padding: 0.35pt 4.5pt;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .body-text {
+      font-size: 7pt;
+      line-height: 1.4;
+      color: var(--ink-2);
+      text-align: justify;
+    }
+
+    .body-text strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .adopt-bar {
+      background: var(--accent-soft);
+      border: 0.5pt solid var(--accent-line);
+      border-left: 1.8pt solid var(--accent);
+      border-radius: 2.5pt;
+      padding: 1.15mm 1.75mm;
+      font-size: 6.7pt;
+      line-height: 1.38;
+      color: var(--ink-2);
+      text-align: justify;
+    }
+
+    .adopt-bar strong {
+      color: var(--ink);
+    }
+
+    /* Role cards (Section 1) */
+    .role-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8mm;
+      margin-top: 0.2mm;
+    }
+
+    .role-box {
+      background: var(--bg-subtle);
+      border: 0.5pt solid var(--line);
+      border-radius: 3pt;
+      padding: 1.2mm 1.75mm;
+      font-size: 6.65pt;
+      line-height: 1.37;
+      color: var(--ink-2);
+    }
+
+    .role-box-title {
+      font-size: 6.95pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.45mm;
+      display: flex;
+      align-items: center;
+      gap: 3pt;
+    }
+
+    .dot {
+      width: 4pt;
+      height: 4pt;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-blue { background: var(--accent); }
+    .dot-emerald { background: var(--emerald); }
+
+    /* Story timeline (Section 2) */
+    .story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.55mm;
+    }
+
+    .story-step {
+      position: relative;
+      padding-left: 2.2mm;
+      border-left: 1.5pt solid var(--line-strong);
+      font-size: 6.8pt;
+      line-height: 1.38;
+      color: var(--ink-2);
+      text-align: justify;
+    }
+
+    .story-step.s1 { border-left-color: var(--crimson); }
+    .story-step.s2 { border-left-color: var(--accent); }
+    .story-step.s3 { border-left-color: var(--emerald); }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 6.4pt;
+      font-weight: 700;
+      padding: 0 3pt;
+      border-radius: 2pt;
+      margin-right: 2.5pt;
+      vertical-align: baseline;
+    }
+
+    .step-badge.crimson { background: var(--crimson-bg); color: var(--crimson); border: 0.5pt solid var(--crimson-line); }
+    .step-badge.blue { background: var(--accent-soft); color: var(--accent); border: 0.5pt solid var(--accent-line); }
+    .step-badge.emerald { background: var(--emerald-bg); color: var(--emerald); border: 0.5pt solid var(--emerald-line); }
+
+    /* Trade-offs Table (Section 3) */
+    .compact-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.65pt;
+      line-height: 1.34;
+    }
+
+    .compact-table th {
+      background: #f1f5f9;
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 1.05mm 1.3mm;
+      border-top: 0.7pt solid var(--line-strong);
+      border-bottom: 0.7pt solid var(--line-strong);
+      white-space: nowrap;
+    }
+
+    .compact-table td {
+      padding: 1.25mm 1.3mm;
+      border-bottom: 0.5pt solid var(--line);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+
+    .compact-table tr:last-child td {
+      border-bottom: 0.7pt solid var(--line-strong);
+    }
+
+    .t-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .t-do {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .t-dont {
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    /* Agent Pipeline (Section 4) */
+    .pipeline {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: stretch;
+      gap: 1.1mm;
+    }
+
+    .agent-box {
+      background: var(--bg-subtle);
+      border: 0.6pt solid var(--line-strong);
+      border-radius: 3pt;
+      padding: 1.15mm 1.45mm;
+    }
+
+    .agent-box.live {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+    }
+
+    .agent-head {
+      font-size: 6.75pt;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2pt;
+      white-space: nowrap;
+    }
+
+    .live-pill {
+      font-family: var(--font-mono);
+      font-size: 5.4pt;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.2pt 2.3pt;
+      border-radius: 2pt;
+    }
+
+    .agent-desc {
+      margin-top: 0.5mm;
+      font-size: 6.4pt;
+      line-height: 1.32;
+      color: var(--ink-2);
+    }
+
+    .pipe-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 5.7pt;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.1;
+    }
+
+    .guard-bar {
+      background: #fefce8;
+      border: 0.6pt solid #fde047;
+      border-radius: 3pt;
+      padding: 0.95mm 1.55mm;
+      font-size: 6.55pt;
+      line-height: 1.35;
+      color: var(--ink-2);
+    }
+
+    .guard-bar strong {
+      color: #854d0e;
+    }
+
+    .v4-ux-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05mm;
+    }
+
+    .v4-ux-item {
+      background: var(--bg-subtle);
+      border: 0.5pt solid var(--line);
+      border-left: 1.8pt solid var(--accent);
+      border-radius: 2.5pt;
+      padding: 1.05mm 1.45mm;
+      font-size: 6.55pt;
+      line-height: 1.38;
+      color: var(--ink-2);
+      text-align: justify;
+    }
+
+    .v4-ux-item strong {
+      color: var(--ink);
+    }
+
+    /* ROI Box (Section 5) */
+    .roi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6mm;
+      margin-top: 0.15mm;
+    }
+
+    .roi-cell {
+      background: var(--emerald-bg);
+      border: 0.5pt solid var(--emerald-line);
+      border-radius: 3pt;
+      padding: 1.05mm 1.45mm;
+    }
+
+    .roi-cell.cost {
+      background: var(--amber-bg);
+      border-color: var(--amber-line);
+    }
+
+    .roi-val {
+      font-size: 7.7pt;
+      font-weight: 800;
+      color: var(--emerald);
+      line-height: 1.18;
+    }
+
+    .roi-cell.cost .roi-val {
+      color: var(--amber);
+    }
+
+    .roi-sub {
+      margin-top: 0.3mm;
+      font-size: 6.15pt;
+      line-height: 1.28;
+      color: #065f46;
+    }
+
+    .roi-cell.cost .roi-sub {
+      color: #78350f;
+    }
+
+    .roi-note {
+      font-size: 6.4pt;
+      line-height: 1.32;
+      color: var(--ink-muted);
+    }
+
+    .roi-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4pt;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 3pt;
+      padding: 1.05mm 1.65mm;
+      font-size: 6.2pt;
+      line-height: 1.26;
+      white-space: nowrap;
+    }
+
+    .roi-summary strong {
+      color: #6ee7b7;
+      font-weight: 800;
+    }
+
+    /* Metrics List (Section 6) */
+    .metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4mm;
+    }
+
+    .metric-item {
+      background: var(--bg-subtle);
+      border: 0.5pt solid var(--line);
+      border-left: 1.8pt solid var(--indigo);
+      border-radius: 2.5pt;
+      padding: 1.1mm 1.6mm;
+      font-size: 6.75pt;
+      line-height: 1.38;
+      color: var(--ink-2);
+      text-align: justify;
+    }
+
+    .metric-item strong {
+      color: var(--ink);
+    }
+
+    /* Bottom Verification Boundary Matrix (Section 7) */
+    .boundary-sec {
+      border-top: 0.9pt solid var(--line-strong);
+      padding-top: 1.6mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+    }
+
+    .boundary-grid {
+      display: grid;
+      grid-template-columns: 1.24fr 0.76fr;
+      gap: 2.4mm;
+    }
+
+    .boundary-card {
+      border-radius: 3pt;
+      padding: 1.3mm 1.85mm;
+      font-size: 6.6pt;
+      line-height: 1.36;
+      color: var(--ink-2);
+    }
+
+    .boundary-card.verified {
+      background: var(--emerald-bg);
+      border: 0.6pt solid var(--emerald-line);
+    }
+
+    .boundary-card.limit {
+      background: var(--bg-subtle);
+      border: 0.6pt solid var(--line-strong);
+    }
+
+    .boundary-title {
+      font-size: 7.15pt;
+      font-weight: 800;
+      margin-bottom: 0.55mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4pt;
+    }
+
+    .boundary-card.verified .boundary-title { color: var(--emerald); }
+    .boundary-card.limit .boundary-title { color: var(--ink); }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 5.9pt;
+      font-weight: 700;
+      padding: 0.45pt 3.8pt;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 0.5pt solid var(--amber-line);
+      white-space: nowrap;
+    }
+
+    .status-pill.slate {
+      background: #e2e8f0;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .status-pill.pass {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+
+    .live-proof-strip {
+      margin-top: 0.7mm;
+      padding-top: 0.65mm;
+      border-top: 0.5pt dashed var(--emerald-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4pt;
+      font-size: 6pt;
+      line-height: 1.25;
+      color: #064e3b;
+      white-space: nowrap;
+    }
+
+    .live-proof-strip .slot {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--emerald);
+      background: #fff;
+      border: 0.5pt solid var(--emerald-line);
+      border-radius: 2pt;
+      padding: 0.1pt 2.4pt;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.2mm;
+      border-top: 0.6pt solid var(--line);
+      font-size: 6.25pt;
+      color: var(--ink-muted);
+    }
+
+    /* Print overrides: guarantee honest single A4 page matching @page margin: 12mm */
+    @media print {
+      html, body {
+        background: #fff !important;
+      }
+
+      .screen-toolbar {
+        display: none !important;
+      }
+
+      .sheet {
+        width: 100%;
+        min-height: 272mm;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-toolbar" role="region" aria-label="打印工具栏">
+    <div class="toolbar-left">
+      <span class="toolbar-badge">V4 终版 · 单页 A4 交付</span>
+      <span>@page { size: A4; margin: 12mm } · 1,428 汉字 · 8 大量化门禁与真模型 SSE 实测封版 · 建议开启“背景图形”导出 PDF</span>
+    </div>
+    <button class="toolbar-btn" type="button" onclick="window.print()">打印 / 导出单页 A4 PDF</button>
+  </div>
+
+  <main class="sheet">
+    <!-- Masthead + Full-Width Repo Entry Strip -->
+    <div class="header-wrap">
+      <header class="masthead">
+        <div class="masthead-main">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>DEALTRUTH V4 FINAL · ONE-PAGE PRODUCT SPECIFICATION</div>
+          <h1 class="title">DealTruth<span class="title-sep">｜</span>AI 商机实证协同工作台</h1>
+          <p class="subtitle">
+            <strong>一句话定位：</strong>CRM（静态结果库）与飞书（无状态沟通流）之间的<strong>商机实证裁决与跨角色变更协同层</strong>，做 AE 的<strong>销冠副驾驶，而非数字纪委</strong>。
+          </p>
+        </div>
+        <aside class="masthead-meta">
+          <div class="meta-row"><span class="meta-k">数据基准</span><span class="meta-v mono">2026-11-18</span></div>
+          <div class="meta-row"><span class="meta-k">管道规模</span><span class="meta-v">9 客 / 10 单 / 297.2万</span></div>
+          <div class="meta-row"><span class="meta-k">主线焦点</span><span class="meta-v mono">OPP-101 · 11-19复盘</span></div>
+          <div class="meta-row"><span class="meta-k">V4 终版</span><span class="meta-v meta-verified" id="meta-verify-status">8门禁+SSE+14审图全绿</span></div>
+        </aside>
+      </header>
+      <div class="repo-bar">
+        <span class="repo-group">
+          <span class="repo-bar-label">在线演示与代码仓库</span>
+          <span class="repo-sep">|</span>
+          <span>GitHub：<a class="repo-link mono" href="https://github.com/2pjmgnvpff-ship-it/dealtruth-workbench">github.com/2pjmgnvpff-ship-it/dealtruth-workbench</a></span>
+        </span>
+        <span class="repo-group">
+          <span>线上演示：<span class="mono">[待 Vercel 上线回填]</span></span>
+          <span class="repo-sep">|</span>
+          <span>本地 30s：<span class="mono">npm install &amp;&amp; npm run dev</span></span>
+        </span>
+      </div>
+    </div>
+
+    <!-- KPI Ribbon -->
+    <section class="kpi-ribbon" aria-label="核心摘要指标">
+      <div class="kpi-card crimson">
+        <div class="kpi-num">297.2万 → 已接受 0万</div>
+        <div class="kpi-label">正式报价 105.2 万 · 7/10 无报价 · 4/10 口径爆雷</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">首屏减字 56%–81%</div>
+        <div class="kpi-label">5 级字阶（36px/28px）· 30 秒交接仅 234 汉字</div>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-num">3.1x – 5.6x 首年净 ROI</div>
+        <div class="kpi-label">已扣 5–10 万隐性成本与 6 周试点 · 回本 3–4 月</div>
+      </div>
+      <div class="kpi-card slate">
+        <div class="kpi-num">V4 8 大量化门禁全绿</div>
+        <div class="kpi-label">每屏红元素 ≤ 2 · 0 感叹号/Emoji · L3 ⌘. 诊断</div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Editorial Grid -->
+    <div class="main-grid">
+      <!-- LEFT COLUMN -->
+      <div class="col">
+        <!-- 01 Positioning & Personas -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2 class="sec-title">定位：谁用、谁买单、为何自愿用</h2>
+            <span class="sec-tag">Overlay 控制面</span>
+          </div>
+          <p class="body-text">
+            DealTruth 将群聊、会议、跟进与草稿里的碎片事实，沉淀为<strong>结论绑原文、推进过凭据、变更算影响、承诺落到人</strong>的账本。
+          </p>
+          <div class="role-pair">
+            <div class="role-box">
+              <div class="role-box-title"><span class="dot dot-blue"></span>高频使用者（Users）</div>
+              AE（控单避坑）、SA（带红线出方案）、交付与商务（守红线重确认）、接手同事（30 秒看水位）。
+            </div>
+            <div class="role-box">
+              <div class="role-box-title"><span class="dot dot-emerald"></span>采购决策链（Buyers）</div>
+              <strong>VP of Sales / CRO</strong> 按营收效能拍板；<strong>RevOps / CIO</strong> 会签（不替换底座、可审计）。
+            </div>
+          </div>
+          <div class="adopt-bar">
+            <strong>正向采纳飞轮：</strong>喂进新消息，一键换回<strong>可发客户群的体面纠偏话术</strong>与<strong>11-19 共同推进清单（MAP）</strong>；同事在<strong>模拟飞书审批卡片</strong>内确认回写，无需登录。风控是副产品，销售因省时、不丢面子而主动用。
+          </div>
+        </section>
+
+        <!-- 02 User Story -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2 class="sec-title">核心用户故事：林乔推进远岚 <span class="mono">OPP-101</span></h2>
+          </div>
+          <div class="story-list">
+            <div class="story-step s1">
+              <span class="step-badge crimson">验真防串线</span>搜“远岚”并排隔离总部单 <span class="code-chip">OPP-101</span>（<span class="code-chip">PR-TECH-06</span> / 48.6 万）与门店单 <span class="code-chip">OPP-102</span>（<span class="code-chip">PR-STORE-19</span> / 16.8 万），混群 <span class="code-chip">G-02</span> 不默认归属。戳破 CRM 11-30 虚高（实证 <span class="code-chip">S2</span>），标红三雷：“境内即不出境/两周可用”遭驳（<span class="code-chip">M-012/016</span>）；120 条样本被否认（<span class="code-chip">M-009</span>）；30–35 万系未过会转述（纠偏 <span class="code-chip">F-008</span>），并提示安全负责人未进群。
+            </div>
+            <div class="story-step s2">
+              <span class="step-badge blue">共创与派单</span><strong>策略编排师（真模型）</strong>按 9 红线与核实后的 Langfuse 事实（2025-06 已开源评测标注，改打 EE 付费墙、无中国节点、35–55 万 TCO）生成方案、话术与 MAP；林乔改稿后向贺言、邱时、陶遥派含交付物与 DDL 协办单。
+            </div>
+            <div class="story-step s3">
+              <span class="step-badge emerald">突变与交接</span>注入未知记录，<strong>变更裁决官（真模型 + 依赖图）</strong>先路由防串线，再以<strong>林乔最新手工稿</strong>为基准输出红（修订与 <span class="code-chip">E-02</span> 冲突）/ 橙（找谁、等什么、DDL）/ 绿（沿用）三态；关页零丢失。口头冒报强锁 <span class="code-chip">S1</span>，凭据齐备后生成「30 秒交接账本」。
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 Five Trade-offs -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2 class="sec-title">五条核心设计取舍（Do vs Don't）</h2>
+          </div>
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th style="width: 5%;">#</th>
+                <th style="width: 28%;">坚持做（Do）</th>
+                <th style="width: 29.5%;">刻意不做（Don't）</th>
+                <th style="width: 37.5%;">底层取舍理由</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="t-id">T1</td>
+                <td class="t-do">结构化实证工件台</td>
+                <td class="t-dont">开放聊天 Copilot</td>
+                <td>聊天流抹平证据等级，大单需可改工件</td>
+              </tr>
+              <tr>
+                <td class="t-id">T2</td>
+                <td class="t-do">CRM+飞书叠加层</td>
+                <td class="t-dont">重造 CRM / 替代飞书</td>
+                <td>避 CIO 替换阻力，同事飞书卡片回写</td>
+              </tr>
+              <tr>
+                <td class="t-id">T3</td>
+                <td class="t-do">四重人工闸门共创</td>
+                <td class="t-dont">AI 自动外发/降价/升阶</td>
+                <td>一条口误毁 40 万+单，承诺权归人</td>
+              </tr>
+              <tr>
+                <td class="t-id">T4</td>
+                <td class="t-do">3 正交 Agent+本人签</td>
+                <td class="t-dont">黑盒自由辩论 / AE 代签</td>
+                <td>自由辩论放大幻觉；AE 视角同事只读</td>
+              </tr>
+              <tr>
+                <td class="t-id">T5</td>
+                <td class="t-do">10 单检索+OPP-101</td>
+                <td class="t-dont">黑箱赢单分/图库/RAG</td>
+                <td>78KB 配声明式依赖图更准，1 周交付</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col">
+        <!-- 04 V4 Architecture & UX Craft -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2 class="sec-title">V4 架构与体验：三 Agent、6 校验与操作优先</h2>
+            <span class="sec-tag">Neuro-Symbolic</span>
+          </div>
+          <div class="pipeline">
+            <div class="agent-box">
+              <div class="agent-head"><span>实证侦察官</span></div>
+              <div class="agent-desc">审计 L1–L4 证据与双单警戒</div>
+            </div>
+            <div class="pipe-arrow"><span>闸门</span><span>→</span></div>
+            <div class="agent-box live">
+              <div class="agent-head"><span>策略编排师</span><span class="live-pill">SSE</span></div>
+              <div class="agent-desc">方案 + 对客话术 + MAP + 协办</div>
+            </div>
+            <div class="pipe-arrow"><span>闸门</span><span>→</span></div>
+            <div class="agent-box live">
+              <div class="agent-head"><span>变更裁决官</span><span class="live-pill">SSE</span></div>
+              <div class="agent-desc"><span class="mono">P→D→G</span> 算归属与三态</div>
+            </div>
+          </div>
+          <div class="guard-bar">
+            <strong>6 校验（R1–R6）：</strong>156 锚点验真、引文一致、动态指纹跨单隔离（去重 ≤6）、发言人降级、Langfuse 防过时、红线与凭据门禁；SSE 可取消，原子计数防碰撞，403 防代签。
+          </div>
+          <div class="v4-ux-grid">
+            <div class="v4-ux-item">
+              <strong>操作优先与惜字如金：</strong>首屏直呈「<strong>11-19 复盘准备度 3 件套</strong>」+ 防踩雷「已纠正」勾选；5 级大跨度排印字阶（L1 <span class="mono">36px/2.57x</span>、L2 <span class="mono">28px/2.00x</span>），首屏可见字数较初版降 <strong>56%–81%</strong>（30 秒交接仅 234 汉字）；全站统一 4 档语义色（每屏红元素 ≤ 2）。
+            </div>
+            <div class="v4-ux-item">
+              <strong>自适应 Diff 与演示时钟：</strong>改写 ≥35% 自动切「主要变化 + 修订全文 + 查看原文」防碎裂，小改保留逐字红绿对比（绿底附下划线顾色弱）；内置演示时钟对齐 <span class="mono">11-18</span> 快照（L3 <span class="mono">⌘.</span> 可切真实时钟）；看板升级「管道实证漏斗 + 10 商机下一步列 + <span class="mono">J/K/Enter</span>」（工作台 <span class="mono">[</span> / <span class="mono">1-5</span>）；900 半屏配左干系人抽屉与右原文 Overlay 抽屉。
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 Commercial Value & ROI -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2 class="sec-title">已有 CRM + 飞书为何付费（净 ROI 3.1x–5.6x）</h2>
+            <span class="sec-tag">含隐性成本</span>
+          </div>
+          <p class="body-text">
+            Salesforce 坐拥 CRM 与 Slack 仍于 2026 年收购 <strong>Momentum</strong>，印证执行层独立价值。297.2 万管道中，正式报价 105.2 万、客户已接受 0 万、4/10 爆雷。按 <strong>30 席、年 300 笔</strong>（均单 29.72 万、赢单率 20%）保守算：
+          </p>
+          <div class="roi-grid">
+            <div class="roi-cell">
+              <div class="roi-val">141–186 万</div>
+              <div class="roi-sub">毛收益：赢单率 +1.0–1.5%（90–135 万）+ 产能 ~34 万 + 返工 ~17 万</div>
+            </div>
+            <div class="roi-cell cost">
+              <div class="roi-val">25–30 万</div>
+              <div class="roi-sub">首年成本：年费 18 万 + Token 2 万 + <strong>隐性落地 5–10 万</strong></div>
+            </div>
+            <div class="roi-cell cost">
+              <div class="roi-val">×0.88</div>
+              <div class="roi-sub">4–6 周零侵入试点不计收益（只读妙记与大单群，不碰私聊）</div>
+            </div>
+          </div>
+          <p class="roi-note">
+            隐性成本含安全评估、飞书/CRM 权限对接、敏感聊天脱敏与主管培训，避免低估落地周期。
+          </p>
+          <div class="roi-summary">
+            <span>净收益 <strong>94–139 万</strong> · 净 ROI <strong>3.1x–5.6x</strong>（回本 <strong>3–4 月</strong>）</span>
+            <span>救 1 笔 101 级大单即覆盖投入 1.6 倍</span>
+          </div>
+        </section>
+
+        <!-- 06 Anti-Gaming Metrics & Attribution -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">06</span>
+            <h2 class="sec-title">周期与转化率防刷数口径及归因</h2>
+          </div>
+          <div class="metric-list">
+            <div class="metric-item">
+              <strong>周期：</strong>报<strong>中位数与 P75</strong>；起点取 <span class="mono">min(建单, 首次实质交互)</span>，终点绑合同/PO；&gt;30/60 天无互动标滞留。
+            </div>
+            <div class="metric-item">
+              <strong>转化率：</strong><strong>同期群闭环赢单率</strong>（含僵尸单，≥90% 覆盖防挑单）+ <strong>金额加权赢单率</strong>（区分拆单折价）+ <strong>阶段门禁净转化率</strong> + <strong>Pipeline Velocity</strong>。
+            </div>
+            <div class="metric-item">
+              <strong>归因：</strong>2–4 周先测卡点澄清与跨角色 SLA；再经「<strong>分层 RCT → DiD + PSM → 证据链审计</strong>」闭环归因。
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Full-Width Section 07: Verification Boundary Matrix -->
+    <section class="boundary-sec">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <h2 class="sec-title">验证边界声明矩阵：亲自验证了什么 vs 原型证明上限</h2>
+      </div>
+      <div class="boundary-grid">
+        <div class="boundary-card verified">
+          <div class="boundary-title">
+            <span>原型实测范围（V4 8 门禁 + 真模型 SSE + 14 张双视口审图实证）</span>
+            <span class="status-pill pass" id="verify-badge">V4 8 门禁 100% 通过</span>
+          </div>
+          <div>
+            Next.js 15 / <span class="mono">tsc</span> 0 错。真实 Antigravity <span class="mono">gemini-4-hydrogen-low</span> SSE 跑通 Agent 2（<span class="mono">25.6s</span>）、剧本 1（<span class="mono">20.8s</span>，空勾选 <span class="mono">[]</span> 0 覆写手工稿，横幅/卡片 <span class="mono">4===4→3===3</span> 同步）、剧本 2（<span class="mono">19.4s</span> 跨单拦截），403 防代签与演示/真实时钟切换生效。V4 8 门禁全绿：单字段每屏 1 次、每屏红元素 ≤ 2、醒目编号 ≤ 1、Toast 0 遮挡、900 半屏 1 次点击看全 7 位干系人；画布 0 感叹号 / 0 <span class="mono">【】</span> / 0 <span class="mono">KB-SPEC</span> / 0 Emoji / 0 报错 / 0 双滚动条；<span class="mono">1440×900</span> 与 <span class="mono">900×760</span> 14 张审图全过。
+          </div>
+          <div class="live-proof-strip" id="live-proof-strip">
+            <span>实跑：<span class="slot" id="slot-model">gemini-4-hydrogen-low (SSE)</span></span>
+            <span>诊断：<span class="slot" id="slot-stress">⌘. 轨迹/模型/时钟</span></span>
+            <span>快捷：<span class="slot">J/K/Enter · [ · 1–5</span></span>
+          </div>
+        </div>
+        <div class="boundary-card limit">
+          <div class="boundary-title">
+            <span>原型证明上限（生产化待补齐）</span>
+            <span class="status-pill slate">诚实边界</span>
+          </div>
+          <div>
+            证明<strong>单商机实证协同、防串线/防幻觉与人机闭环可行</strong>；飞书卡片为模拟预览，未接真实 CRM/飞书双向同步、ASR 纠错与企业 SSO/行级权限；ROI 为静态推演，须以真实团队 6 周 RCT + 3–6 月 DiD 验证。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>DealTruth｜AI 商机实证协同工作台 · 候选人一页产品说明 · V4 终版</span>
+      <span class="mono">A4 Single-Page Print Ready · @page { size: A4; margin: 12mm }</span>
+    </footer>
+  </main>
+</body>
+</html>

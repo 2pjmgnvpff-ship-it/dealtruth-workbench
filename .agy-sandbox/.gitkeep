@@ -1,0 +1,1 @@
+# Clean sandbox directory for `agy -p` execution (prevents loading outer workspace context).

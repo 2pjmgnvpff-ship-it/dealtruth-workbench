@@ -1,0 +1,83 @@
+{
+  "competitor": "Langfuse",
+  "verified_batch_date": "2026-11-18",
+  "outdated_claim_blacklist": [
+    {
+      "pattern_id": "LF-OUTDATED-01",
+      "description": "Langfuse 已于 2025-06-04 将 LLM-as-a-Judge 全部纳入 MIT 开源免费版，严禁再称开源版没有模型评审。",
+      "regex_patterns": ["Langfuse.{0,12}(开源版|免费版|MIT).{0,10}(没有|不支持|不含|缺少|收费才能用).{0,10}(LLM-as-a-Judge|模型评审|自动评测)"]
+    },
+    {
+      "pattern_id": "LF-OUTDATED-02",
+      "description": "Langfuse 已于 2025-06-04 将 Annotation Queues（人工标注队列）全部纳入 MIT 开源免费版，严禁再称开源版没有人工标注队列。",
+      "regex_patterns": ["Langfuse.{0,12}(开源版|免费版|MIT).{0,10}(没有|不支持|不含|缺少|付费才能用).{0,10}(Annotation Queues|人工标注|标注队列|专家标注)"]
+    },
+    {
+      "pattern_id": "LF-OUTDATED-03",
+      "description": "Langfuse 原生提供 OTLP 端点 /api/public/otel 支持 OpenTelemetry，严禁声称其不支持 OpenTelemetry。",
+      "regex_patterns": ["Langfuse.{0,12}(不支持|没有|无法接入).{0,8}(OTEL|OTel|OpenTelemetry|OTLP)"]
+    }
+  ],
+  "facts": [
+    {
+      "record_id": "COMP-LF-01",
+      "topic": "2025-06 MIT 开源边界（防打脸核心事实）",
+      "verified_at": "2026-11-18",
+      "source_url": "https://langfuse.com/blog/2025-06-04-open-sourcing-langfuse-product",
+      "additional_urls": [
+        "https://langfuse.com/docs/evaluation"
+      ],
+      "raw_text": "2025 年 6 月 4 日，Langfuse 将 LLM-as-a-Judge 托管模型评审、Annotation Queues 人工标注队列、Datasets 时间戳版本化、Prompt Management、Playground、Score Analytics（含 Cohen's Kappa/Pearson/F1）及标准 SSO（OAuth/OIDC/SAML）全部释放至 MIT 开源免费版，自托管无用量、无席位锁限制。严禁再误称 Langfuse 开源版没有模型评审或人工标注队列；但开源版偏向 Developer-first，缺少操作/读取审计日志与面向业务高管的开箱发布放行报告模板。"
+    },
+    {
+      "record_id": "COMP-LF-02",
+      "topic": "2026-01 ClickHouse 正式收购 Langfuse",
+      "verified_at": "2026-11-18",
+      "source_url": "https://clickhouse.com/blog/clickhouse-welcomes-langfuse-the-future-of-open-source-llm-observability",
+      "additional_urls": [],
+      "raw_text": "2026 年 1 月 16 日，ClickHouse 随 4 亿美元 D 轮融资宣布正式收购 Langfuse，强化开源 LLM 可观测性与 Agentic Data Stack 底层投入；同时核心代码维持 MIT 开源，商业化继续聚焦托管云及企业级治理扩展（EE）。"
+    },
+    {
+      "record_id": "COMP-LF-03",
+      "topic": "真实 Enterprise Edition (EE) 商业付费墙与遥测边界",
+      "verified_at": "2026-11-18",
+      "source_url": "https://langfuse.com/self-hosting/license-key",
+      "additional_urls": [
+        "https://langfuse.com/docs/rbac",
+        "https://langfuse.com/docs/audit-logs"
+      ],
+      "raw_text": "Langfuse MIT 开源免费版不包含以下企业治理能力（全部锁在需 LANGFUSE_EE_LICENSE_KEY 的 EE 商业付费墙后）：① Project-level RBAC（项目级精细权限隔离，MIT 仅含组织级角色）；② Audit Logs（不可变操作与读取审计日志，无法原生审计“谁改过分/谁改标准/谁导出报告”）；③ Protected Prompt Labels（受保护生产提示词标签防误改）；④ SCIM 与 Org/Instance API（离职自动撤权）；⑤ Data Retention Policies 与 Server-side Data Masking（项目级留存与服务端脱敏）。此外，普通 OSS 与 EE 默认经 PostHog 发送聚合部署遥测，仅 Government Edition（lf_gov_）支持强制零遥测与全离线 Air-gapped 部署。"
+    },
+    {
+      "record_id": "COMP-LF-04",
+      "topic": "6 组件重型自托管架构与 v4 强制升级门槛",
+      "verified_at": "2026-11-18",
+      "source_url": "https://langfuse.com/self-hosting",
+      "additional_urls": [
+        "https://langfuse.com/self-hosting/upgrade",
+        "https://langfuse.com/self-hosting/infrastructure/clickhouse"
+      ],
+      "raw_text": "Langfuse v3/v4 生产级自托管须同时运维 6 个分布式组件：Langfuse Web（≥2C4G）+ Langfuse Worker（≥2C4G，按队列深度扩缩容）+ PostgreSQL（≥15，≥2C4G）+ ClickHouse（v4 需 ≥25.12，≥2C8G）+ Redis/Valkey（必须配置 noeviction，≥1C1.5G）+ S3/MinIO 对象存储（≥2C4G），K8s 生产基线约 9–11 vCPU / 21.5–25.5 GiB RAM。2026 年 11 月 Cloud 已切为 v4-only，v3 安全补丁将于 2027 年 1 月底 EOL；自托管升 v4 需升级客户端 SDK（Python v4+/JS v5+），历史数据自动回填官方建议在 ClickHouse 预留约 3 倍磁盘余量。"
+    },
+    {
+      "record_id": "COMP-LF-05",
+      "topic": "云端数据驻留硬约束（无中国大陆境内节点）与安全认证",
+      "verified_at": "2026-11-18",
+      "source_url": "https://langfuse.com/security",
+      "additional_urls": [
+        "https://langfuse.com/docs/security"
+      ],
+      "raw_text": "Langfuse Cloud 通过 SOC 2 Type II、ISO 27001、GDPR（含 DPA）及 HIPAA-ready 区域认证，但云端托管区域仅覆盖美国（us-west-2）、欧盟（eu-west-1 爱尔兰）、日本（ap-northeast-1）及美国 HIPAA 区，无中国大陆境内托管节点，无法满足中国企业“先托管试用且数据留境内”的合规诉求。"
+    },
+    {
+      "record_id": "COMP-LF-06",
+      "topic": "商业定价（Cloud $2,499/月起）与 OpenTelemetry 现实边界",
+      "verified_at": "2026-11-18",
+      "source_url": "https://langfuse.com/pricing",
+      "additional_urls": [
+        "https://langfuse.com/docs/opentelemetry"
+      ],
+      "raw_text": "Langfuse Cloud 按 Billable Units（Traces+Observations+Scores）计费：Hobby $0/月、Core $29/月、Pro $199/月、Teams Add-on +$300/月，Enterprise Cloud 起步 $2,499/月（年付 $29,988 ≈ 21.5 万+人民币/年基础费，不含超额 Units 且数据出境）；Self-Hosted EE/Gov 需海外年度定制合同，叠加 6 组件云设施与 0.5–1 人年运维人力，企业首年综合 TCO 普遍落在 35–55 万元区间。同时，Langfuse 原生提供 OTLP 端点 /api/public/otel 支持 OpenTelemetry，但任何平台均无法凭空还原旧链路未埋点的历史 prompt_version。"
+    }
+  ]
+}

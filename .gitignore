@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build output
+.next/
+.next-dev/
+out/
+build/
+next-env.d.ts
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database files
+data/*.db*
+
+# Vercel deployment metadata
+.vercel/
+
+# Logs & OS files
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+*.tsbuildinfo

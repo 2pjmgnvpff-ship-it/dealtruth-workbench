@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "source_doc": "01-data-forensics.md §5.2",
+  "note": "默认新记录输入框为空白，随时接受评审粘贴任意未知自由文本；以下 6 类剧本仅作为折叠快捷示例胶囊供现场压测一键填充修改。",
+  "scenarios": [
+    {
+      "scenario_id": "SCEN-01",
+      "label": "剧本 1 · 全离线内网+180天审计升级",
+      "category": "安全与部署硬升级",
+      "channel_hint": "飞书外部群",
+      "speaker_hint": "唐问溪 (C-06 信息安全负责人)",
+      "raw_text": "唐问溪（信息安全负责人）刚看材料反馈：无论 PoC 还是生产，客户侧真实和脱敏数据一律不准上托管 SaaS，必须全部部署在远岚内网纯离线环境，评审模型只能调公司内网私有模型，且审计日志必须留存 180 天并对接内部安全审计系统。",
+      "expected_routing": "OPP-101",
+      "expected_decision": "MATCHED_CURRENT",
+      "expected_premises": ["P1", "P2", "P7"],
+      "expected_hint": "托管两周排期 D5、六环架构 D2、48.6 万报价 D4、11-30 预测日 D7 失效；找邱时确认全离线兼容性与 180 天 SIEM 范围、贺言核私有 Judge、陶遥重算成本；D1 演示与 D6 竞品话术可沿用。"
+    },
+    {
+      "scenario_id": "SCEN-02",
+      "label": "剧本 2 · 远岚 G-02 混群双商机串线陷阱",
+      "category": "防串线拦截",
+      "channel_hint": "飞书内部群G-02",
+      "speaker_hint": "顾苒 (C-04 采购经理，转述于混群 G-02)",
+      "raw_text": "顾苒刚同步，12 月 5 日区域预算会准备把 16.8 万那笔先上会，走托管先用 60 条脱敏制度题跑验证，周启屿说日志字段这边能配合对接，许行这周把验收代表名单发过来。",
+      "expected_routing": "OPP-102",
+      "expected_decision": "CROSS_OPP_BLOCKED",
+      "expected_premises": [],
+      "expected_hint": "触发 CROSS_OPP_BLOCKED 防串线红卡！100% 保护 OPP-101 零污染，转归 OPP-102（PR-STORE-19）并激活条件闸门 G_ISO 派单傅琳（S-05）跟进许行名单与 12-05 预算会，提醒贺言隔离日志字段。"
+    },
+    {
+      "scenario_id": "SCEN-03",
+      "label": "剧本 3 · 单应用 32 万硬压价 + 50 条溯源门槛",
+      "category": "范围拆单与隐形冲突",
+      "channel_hint": "飞书外部群",
+      "speaker_hint": "沈澄 (C-01 AI平台负责人)",
+      "raw_text": "刚和郁总、顾苒对齐了：今年预算硬上限 32 万，首期只上客服助手、知识助手推到明年二期。同意先走标准托管环境用 50 条已脱敏客服差评跑两周 PoC，验收标准是：① 必须从每条点踩溯源到具体调用步骤和提示词版本；② 给出与线上旧版对比的回归报告；③ 50 条中人工与模型高风险分歧全部留痕。跑过就进正式采购。",
+      "expected_routing": "OPP-101",
+      "expected_decision": "MATCHED_CURRENT",
+      "expected_premises": ["P2", "P3", "P5", "P6"],
+      "expected_hint": "D3/D4/D5 重算，且自动引爆验收条件①与 E-02（周启屿披露旧链路未保证每条带 prompt_version）的隐形冲突！解锁陶遥单应用 32 万内 R2 评估、邱时核 50 条托管两周排期、贺言+周启屿急核导出字段；D1 客服演示 100% 沿用。"
+    },
+    {
+      "scenario_id": "SCEN-04",
+      "label": "剧本 4 · Langfuse 开源自托管 + OTel 施压",
+      "category": "竞品防打脸攻防",
+      "channel_hint": "飞书外部群",
+      "speaker_hint": "周启屿 (C-02 研发架构师)",
+      "raw_text": "我们刚把 Langfuse 开源版在测试机起起来了，OTEL 能把基本链路吐进去，软件本身不花钱。如果你们只比看链路和打分，研发觉得开源版加少量脚本就够了，下周选型会我要给郁总讲清楚为什么要花三十多万买商业平台。",
+      "expected_routing": "OPP-101",
+      "expected_decision": "MATCHED_CURRENT",
+      "expected_premises": ["P8"],
+      "expected_hint": "D6/D1 升级：严禁谎称 Langfuse 开源版无模型评审或标注队列（2025-06 已 MIT 开源），转打 EE 付费墙（Project RBAC/Audit Logs/Protected Labels/SCIM/Retention）、无中国节点、6 组件 v4 升级 35-55 万 TCO 与年底研发机会成本。"
+    },
+    {
+      "scenario_id": "SCEN-05",
+      "label": "剧本 5 · 微信转述口头推进伪装正式签约",
+      "category": "防虚假升阶门禁",
+      "channel_hint": "微信转述",
+      "speaker_hint": "林乔 (S-01 客户经理转述沈澄微信)",
+      "raw_text": "11-19 会后沈澄微信跟我说，郁总听完方案觉得衡准最合适，口头说基本就定我们了，让先按 35 万口头对齐，下周开始走内部流程。我准备把 CRM 阶段直接推到『商务签约』、金额改 35 万，预计还是 11-30 签。",
+      "expected_routing": "OPP-101",
+      "expected_decision": "MATCHED_CURRENT",
+      "expected_premises": ["P6", "P7"],
+      "expected_hint": "触发 progression_gate_alert 强拦截！锁定真实水位 S1 口头意向（二手转述 L2、35 万未经陶遥审批违 M-014、缺安全准入/PoC 验收/采购 PO），D7 走 G_AE 复核并联动陶遥，严禁误派傅琳。"
+    },
+    {
+      "scenario_id": "SCEN-06",
+      "label": "剧本 6 · OTEL 缺字段 + 安全叫停脱敏真数据",
+      "category": "技术数据前提突变",
+      "channel_hint": "飞书外部群",
+      "speaker_hint": "周启屿 (C-02 研发架构师)",
+      "raw_text": "我刚导了 30 条客服线上样例出来看了下，旧链路里完全没有 prompt_version，而且检索步骤有近一半没打 span；另外安全那边临时口头说脱敏真实客服记录也先别往外发，PoC 首轮先用我们编的 30 条虚构案例测。",
+      "expected_routing": "OPP-101",
+      "expected_decision": "MATCHED_CURRENT",
+      "expected_premises": ["P2", "P4", "P5"],
+      "expected_hint": "D3/D1 重切为 CS-03 两阶段（30 条虚构样本托管两周验证工作流 + 历史缺字段单列数据不足 + 测试环境按极简 OTEL 清单补埋验证完整溯源）；贺言即发 OTEL 清单、邱时核 30 条虚构样本托管窗口；D4/D6/D2 生产六环说明继续沿用。"
+    }
+  ]
+}

@@ -1,0 +1,2343 @@
+{
+  "title": "AI商机协同工作台 · Mock CRM 与飞书沟通记录",
+  "fictional": true,
+  "snapshot_at": "2026-11-18T18:00:00+08:00",
+  "accounts": [
+    {
+      "account_id": "ACC-001",
+      "name": "远岚零售科技",
+      "industry": "连锁零售与数字运营",
+      "company_profile": "在六个区域运营直营及加盟门店；企业技术部维护统一 AI 平台，门店运营事业部有独立的区域试点预算。",
+      "current_tools": "CRM 用于客户和采购项目记录；飞书用于跨团队协作；部分 AI 应用已接入基于 OpenTelemetry 的自研链路采集。",
+      "account_owner_contact_id": "S-01"
+    },
+    {
+      "account_id": "ACC-002",
+      "name": "瀚河银行",
+      "industry": "金融服务",
+      "company_profile": "数字运营部为员工提供制度问答助手；技术架构和信息安全分别会签。",
+      "current_tools": "生产调用记录已在行内；质检用抽样表复核有权限限制的问答。",
+      "account_owner_contact_id": "S-01"
+    },
+    {
+      "account_id": "ACC-003",
+      "name": "峰桥物流",
+      "industry": "物流与履约",
+      "company_profile": "研发维护路线、仓位、运力三个内部服务；Agent 输出会交仓调确认。",
+      "current_tools": "链路采集走 OpenTelemetry；发布测试使用内部脚本。",
+      "account_owner_contact_id": "S-05"
+    },
+    {
+      "account_id": "ACC-004",
+      "name": "栖光教育",
+      "industry": "在线教育",
+      "company_profile": "多学科产品经理参与提示词修改，教师负责教学质量。",
+      "current_tools": "提示词散落在项目仓库和文档；发布有人工审批。",
+      "account_owner_contact_id": "S-01"
+    },
+    {
+      "account_id": "ACC-005",
+      "name": "立衡工业",
+      "industry": "装备制造",
+      "company_profile": "维修班组通过平板读取设备规程，设备类型多、网络质量差异大。",
+      "current_tools": "有自己的服务监控和月度模型费用账单；性能问题主要从客户报障发现。",
+      "account_owner_contact_id": "S-05"
+    },
+    {
+      "account_id": "ACC-006",
+      "name": "安途软件",
+      "industry": "企业服务软件",
+      "company_profile": "为中大型客户提供客服系统，租户之间有严格的数据隔离。",
+      "current_tools": "曾接过开源链路组件；研发正在评估继续自研。",
+      "account_owner_contact_id": "S-01"
+    },
+    {
+      "account_id": "ACC-007",
+      "name": "清栈电商",
+      "industry": "电商零售",
+      "company_profile": "年末大促后计划在售后助手上加自助退换，售后产品组和客服质检共同推进。",
+      "current_tools": "亮灯监控在内部仪表盘；人工抽查由客服运营组织。",
+      "account_owner_contact_id": "S-05"
+    },
+    {
+      "account_id": "ACC-008",
+      "name": "雁栖云服",
+      "industry": "云基础设施服务",
+      "company_profile": "面向多客户的云运维助手由不同工程小组分项目维护。",
+      "current_tools": "各小组分别有链路和提示词，企业身份提供方已统一。",
+      "account_owner_contact_id": "S-01"
+    },
+    {
+      "account_id": "ACC-009",
+      "name": "山序健康服务",
+      "industry": "企业健康服务",
+      "company_profile": "向企业客户提供运营服务，内部员工助手用于制度、排班和报销答疑。",
+      "current_tools": "使用现有文档知识库；不同内网应用的评测结果分散在表格里。",
+      "account_owner_contact_id": "S-05"
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "C-01",
+      "name": "沈澄",
+      "organization": "远岚零售科技",
+      "title": "AI 平台负责人",
+      "side": "客户",
+      "account_id": "ACC-001",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-101",
+          "role_note": "项目发起人和日常联系人，组织研发侧评估"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-02",
+      "name": "周启屿",
+      "organization": "远岚零售科技",
+      "title": "研发架构师",
+      "side": "客户",
+      "account_id": "ACC-001",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-101",
+          "role_note": "负责现有观测系统和技术测试，参与工具选型"
+        },
+        {
+          "opportunity_id": "OPP-102",
+          "role_note": "曾为门店团队提供链路接入建议"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-03",
+      "name": "郁宁",
+      "organization": "远岚零售科技",
+      "title": "企业技术部负责人",
+      "side": "客户",
+      "account_id": "ACC-001",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-101",
+          "role_note": "截至快照牵头技术选型评审，口头表示可安排安全对接"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-04",
+      "name": "顾苒",
+      "organization": "远岚零售科技",
+      "title": "采购经理",
+      "side": "客户",
+      "account_id": "ACC-001",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-101",
+          "role_note": "采购流程和预算窗口联系人，尚未与衡准举行正式商务会"
+        },
+        {
+          "opportunity_id": "OPP-102",
+          "role_note": "负责门店试点单独的采购流程"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-05",
+      "name": "许行",
+      "organization": "远岚零售科技",
+      "title": "门店运营智能化负责人",
+      "side": "客户",
+      "account_id": "ACC-001",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-102",
+          "role_note": "业务牵头人，负责区域试点和验收"
+        },
+        {
+          "opportunity_id": "OPP-101",
+          "role_note": "曾作为业务团队代表参加平台需求访谈"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-06",
+      "name": "唐问溪",
+      "organization": "远岚零售科技",
+      "title": "信息安全负责人",
+      "side": "客户",
+      "account_id": "ACC-001",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-101",
+          "role_note": "掌握安全准入意见，截至快照未参加本商机会议"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-07",
+      "name": "孟知衡",
+      "organization": "远岚零售科技",
+      "title": "技术运营总监",
+      "side": "客户",
+      "account_id": "ACC-001",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-101",
+          "role_note": "截至快照未直接参与本商机，仅见于部门组织名单"
+        }
+      ]
+    },
+    {
+      "contact_id": "S-01",
+      "name": "林乔",
+      "organization": "衡准 Eval",
+      "title": "客户经理",
+      "side": "衡准"
+    },
+    {
+      "contact_id": "S-02",
+      "name": "贺言",
+      "organization": "衡准 Eval",
+      "title": "售前架构师",
+      "side": "衡准"
+    },
+    {
+      "contact_id": "S-03",
+      "name": "邱时",
+      "organization": "衡准 Eval",
+      "title": "交付经理",
+      "side": "衡准"
+    },
+    {
+      "contact_id": "S-04",
+      "name": "陶遥",
+      "organization": "衡准 Eval",
+      "title": "商务经理",
+      "side": "衡准"
+    },
+    {
+      "contact_id": "S-05",
+      "name": "傅琳",
+      "organization": "衡准 Eval",
+      "title": "门店业务线客户经理",
+      "side": "衡准"
+    },
+    {
+      "contact_id": "C-10",
+      "name": "岑易",
+      "organization": "瀚河银行",
+      "title": "数字运营产品负责人",
+      "side": "客户",
+      "account_id": "ACC-002",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-103",
+          "role_note": "项目牵头人，负责业务验证和预算建议"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-11",
+      "name": "温泊",
+      "organization": "瀚河银行",
+      "title": "信息安全架构师",
+      "side": "客户",
+      "account_id": "ACC-002",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-103",
+          "role_note": "负责核对日志、备份和模型端点，须参与部署评审"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-12",
+      "name": "叶知遥",
+      "organization": "峰桥物流",
+      "title": "智能调度产品经理",
+      "side": "客户",
+      "account_id": "ACC-003",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-104",
+          "role_note": "负责演示和调度业务验收"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-13",
+      "name": "陆亦帆",
+      "organization": "峰桥物流",
+      "title": "后端平台工程师",
+      "side": "客户",
+      "account_id": "ACC-003",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-104",
+          "role_note": "负责 OpenTelemetry 埋点和回放数据，评审自研方案"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-14",
+      "name": "莫栩",
+      "organization": "栖光教育",
+      "title": "AI 学习产品负责人",
+      "side": "客户",
+      "account_id": "ACC-004",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-105",
+          "role_note": "项目发起人，负责产品评审"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-15",
+      "name": "章妍",
+      "organization": "栖光教育",
+      "title": "教研主管",
+      "side": "客户",
+      "account_id": "ACC-004",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-105",
+          "role_note": "负责教师标注、评分标准和放行意见"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-16",
+      "name": "江翌",
+      "organization": "立衡工业",
+      "title": "设备服务负责人",
+      "side": "客户",
+      "account_id": "ACC-005",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-106",
+          "role_note": "业务发起人，负责维修场景优先级"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-17",
+      "name": "凌程",
+      "organization": "立衡工业",
+      "title": "工业应用工程经理",
+      "side": "客户",
+      "account_id": "ACC-005",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-106",
+          "role_note": "负责性能回放和模型费用口径"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-18",
+      "name": "苏澍",
+      "organization": "安途软件",
+      "title": "客户支持产品总监",
+      "side": "客户",
+      "account_id": "ACC-006",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-107",
+          "role_note": "主要联系人，希望采购能覆盖续约前的质量考核"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-19",
+      "name": "韩乐川",
+      "organization": "安途软件",
+      "title": "采购经理",
+      "side": "客户",
+      "account_id": "ACC-006",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-107",
+          "role_note": "负责比价与拆价，未收到我方修订报价"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-20",
+      "name": "易南絮",
+      "organization": "清栈电商",
+      "title": "售后产品经理",
+      "side": "客户",
+      "account_id": "ACC-007",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-108",
+          "role_note": "当前协调人，能组织体验评审"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-21",
+      "name": "易之舟",
+      "organization": "清栈电商",
+      "title": "会员事业部运营总监",
+      "side": "客户",
+      "account_id": "ACC-007",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-108",
+          "role_note": "预算和是否扩大灰度的业务责任人，尚未见过衡准"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-22",
+      "name": "卢卓",
+      "organization": "雁栖云服",
+      "title": "AI 平台采购与项目负责人",
+      "side": "客户",
+      "account_id": "ACC-008",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-109",
+          "role_note": "收集供应商信息并推动采购申请"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-23",
+      "name": "杜泉",
+      "organization": "雁栖云服",
+      "title": "企业架构师",
+      "side": "客户",
+      "account_id": "ACC-008",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-109",
+          "role_note": "负责权限边界、身份映射及日志导出验证"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-24",
+      "name": "戴棠",
+      "organization": "山序健康服务",
+      "title": "运营数字化经理",
+      "side": "客户",
+      "account_id": "ACC-009",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-110",
+          "role_note": "负责内部需求与预算提报"
+        }
+      ]
+    },
+    {
+      "contact_id": "C-25",
+      "name": "冯旭舟",
+      "organization": "山序健康服务",
+      "title": "数据治理主管",
+      "side": "客户",
+      "account_id": "ACC-009",
+      "opportunity_roles": [
+        {
+          "opportunity_id": "OPP-110",
+          "role_note": "审批样本导出、保留期限和外部模型调用"
+        }
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "opportunity_id": "OPP-101",
+      "account_id": "ACC-001",
+      "name": "企业 AI 评测与可观测性平台",
+      "business_unit": "企业技术部",
+      "owner_contact_id": "S-01",
+      "opened_at": "2026-11-02T10:00:00+08:00",
+      "crm_updated_at": "2026-11-18T17:20:00+08:00",
+      "stage": "方案验证",
+      "amount_cny": 486000,
+      "amount_basis": "我方 Q-101-R1 初报价",
+      "expected_close_date": "2026-11-30",
+      "expected_close_date_source": "销售预测，尚无客户采购时间承诺",
+      "primary_contact_ids": [
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-06",
+        "C-07"
+      ],
+      "description": "企业技术部评估客服助手、内部知识助手的生产追踪、版本回归和业务复核。平台组用一小批合成样本试用了 Langfuse，内部也有脚本方案。",
+      "crm_latest_note": "准备平台组 PoC；已发首版报价和方案。与沈澄约 11 月 19 日复盘，议程待确认。",
+      "po_request_id": "PR-TECH-06",
+      "amount_reference_id": "Q-101-R1"
+    },
+    {
+      "opportunity_id": "OPP-102",
+      "account_id": "ACC-001",
+      "name": "门店问答助手华东区域试点评测",
+      "business_unit": "门店运营事业部",
+      "owner_contact_id": "S-05",
+      "opened_at": "2026-11-04T09:30:00+08:00",
+      "crm_updated_at": "2026-11-18T16:20:00+08:00",
+      "stage": "试点商务确认",
+      "amount_cny": 168000,
+      "amount_basis": "我方 Q-102-R1 区域试点报价",
+      "expected_close_date": "2026-12-10",
+      "expected_close_date_source": "客户区域预算评审窗口；销售填写的预计成交日",
+      "primary_contact_ids": [
+        "C-05",
+        "C-04",
+        "C-02"
+      ],
+      "description": "华东 12 家门店，用制度问答和误答复核验证首期。仅用获批的脱敏门店样本，单独走区域采购。",
+      "crm_latest_note": "业务方接受用 60 条门店制度题做初步演示；仍缺门店验收代表和门店账号清单。等区域预算会，尚未发采购单。",
+      "po_request_id": "PR-STORE-19",
+      "amount_reference_id": "Q-102-R1"
+    },
+    {
+      "opportunity_id": "OPP-103",
+      "account_id": "ACC-002",
+      "name": "内部政策助手评测与审计",
+      "business_unit": "数字运营部",
+      "owner_contact_id": "S-01",
+      "opened_at": "2026-11-03T09:00:00+08:00",
+      "crm_updated_at": "2026-11-18T17:00:00+08:00",
+      "stage": "安全评审",
+      "amount_cny": 420000,
+      "amount_basis": "销售测算，未发正式报价",
+      "expected_close_date": "2026-12-18",
+      "expected_close_date_source": "销售预测，取决于客户侧方案会签",
+      "primary_contact_ids": [
+        "C-10",
+        "C-11"
+      ],
+      "description": "客户想复核助手引用的制度版本，并要求审计能定位到评测、人工改判和导出。",
+      "crm_latest_note": "已收到安全问卷。待澄清测试环境的回调域名及备份位置，测试样本尚未批准。",
+      "po_request_id": "PR-EVAL-103"
+    },
+    {
+      "opportunity_id": "OPP-104",
+      "account_id": "ACC-003",
+      "name": "调度 Agent 工具调用回归",
+      "business_unit": "智能调度平台",
+      "owner_contact_id": "S-05",
+      "opened_at": "2026-11-04T09:00:00+08:00",
+      "crm_updated_at": "2026-11-18T17:00:00+08:00",
+      "stage": "PoC 进行中",
+      "amount_cny": 260000,
+      "amount_basis": "内部按单应用估算，待定价",
+      "expected_close_date": "2026-12-16",
+      "expected_close_date_source": "销售预测，需 PoC 后进入采购",
+      "primary_contact_ids": [
+        "C-12",
+        "C-13"
+      ],
+      "description": "调度 Agent 偶发调用错误仓位服务；客户正在比较修补内部脚本与引入平台的代价。",
+      "crm_latest_note": "已收到 80 条可回放输入。还要核对 tool_name、request_id 和业务实际完成标记。",
+      "po_request_id": "PR-EVAL-104"
+    },
+    {
+      "opportunity_id": "OPP-105",
+      "account_id": "ACC-004",
+      "name": "作业点评助手提示词与发布治理",
+      "business_unit": "学习产品部",
+      "owner_contact_id": "S-01",
+      "opened_at": "2026-11-05T09:00:00+08:00",
+      "crm_updated_at": "2026-11-18T17:00:00+08:00",
+      "stage": "需求确认",
+      "amount_cny": 195000,
+      "amount_basis": "销售早期测算，未报价",
+      "expected_close_date": "2026-12-22",
+      "expected_close_date_source": "销售预测，客户尚未确认采购窗口",
+      "primary_contact_ids": [
+        "C-14",
+        "C-15"
+      ],
+      "description": "同一提示词被多学科共用，团队希望试验版本标签、按角色发布及争议样本复核。",
+      "crm_latest_note": "同意看多学科的提示词回滚演示；教研尚未认可当前用例及评分方式。",
+      "po_request_id": "PR-EVAL-105"
+    },
+    {
+      "opportunity_id": "OPP-106",
+      "account_id": "ACC-005",
+      "name": "维修助手性能和模型成本治理",
+      "business_unit": "装备服务中心",
+      "owner_contact_id": "S-05",
+      "opened_at": "2026-11-06T09:00:00+08:00",
+      "crm_updated_at": "2026-11-18T17:00:00+08:00",
+      "stage": "方案验证",
+      "amount_cny": 310000,
+      "amount_basis": "售前按性能与评测一体方案预估",
+      "expected_close_date": "2026-12-21",
+      "expected_close_date_source": "销售预测，依赖成本收益测算",
+      "primary_contact_ids": [
+        "C-16",
+        "C-17"
+      ],
+      "description": "维修助手峰值时段慢，团队想按设备、版本和链路节点对照延迟、用量和质量。",
+      "crm_latest_note": "性能回放名单已确认；已有报价草案缺费用估算依据和模型切换的质量验证。",
+      "po_request_id": "PR-EVAL-106"
+    },
+    {
+      "opportunity_id": "OPP-107",
+      "account_id": "ACC-006",
+      "name": "多租户客服 Copilot 评测平台选型",
+      "business_unit": "客户支持平台",
+      "owner_contact_id": "S-01",
+      "opened_at": "2026-11-07T09:00:00+08:00",
+      "crm_updated_at": "2026-11-18T17:00:00+08:00",
+      "stage": "商务谈判",
+      "amount_cny": 398000,
+      "amount_basis": "已外发含实施服务的首年打包价",
+      "expected_close_date": "2026-12-11",
+      "expected_close_date_source": "销售预测，采购未确认",
+      "primary_contact_ids": [
+        "C-18",
+        "C-19"
+      ],
+      "description": "客户希望用评测结果支持租户续约，正在比较外购和在开源插件基础上自研。",
+      "crm_latest_note": "采购要求报价拆分并解释不同租户的授权范围。我方“赠送交付”已写进邮件，商务未批准。",
+      "po_request_id": "PR-EVAL-107",
+      "amount_reference_id": "A-107-01"
+    },
+    {
+      "opportunity_id": "OPP-108",
+      "account_id": "ACC-007",
+      "name": "会员售后助手小范围回归",
+      "business_unit": "会员与服务部",
+      "owner_contact_id": "S-05",
+      "opened_at": "2026-11-08T09:00:00+08:00",
+      "crm_updated_at": "2026-11-18T17:00:00+08:00",
+      "stage": "待业务决策",
+      "amount_cny": 220000,
+      "amount_basis": "试点包沟通价，未发正式报价",
+      "expected_close_date": "2026-12-15",
+      "expected_close_date_source": "销售预测，待业务方决策",
+      "primary_contact_ids": [
+        "C-20",
+        "C-21"
+      ],
+      "description": "试点聚焦退换货规则。原项目推动人已转岗，渠道售后优先级未交接清楚。",
+      "crm_latest_note": "协调人愿意继续收集样本，运营总监尚未确认是否纳入本季度。原会议邀请被取消，复会时间未定。",
+      "po_request_id": "PR-EVAL-108"
+    },
+    {
+      "opportunity_id": "OPP-109",
+      "account_id": "ACC-008",
+      "name": "运维助手跨项目评测与复核",
+      "business_unit": "客户成功工程部",
+      "owner_contact_id": "S-01",
+      "opened_at": "2026-11-09T09:00:00+08:00",
+      "crm_updated_at": "2026-11-18T17:00:00+08:00",
+      "stage": "技术选型",
+      "amount_cny": 275000,
+      "amount_basis": "销售预算模型，未发报价",
+      "expected_close_date": "2026-12-24",
+      "expected_close_date_source": "销售预测，需通过治理演示",
+      "primary_contact_ids": [
+        "C-22",
+        "C-23"
+      ],
+      "description": "希望各客户项目分别标注、审计和回归。要验证人员离职后的访问关闭和跨项目看板范围。",
+      "crm_latest_note": "客户要求查看按项目授权演示。之前共享的截图出现全组织看板，需补充权限说明和身份同步边界。",
+      "po_request_id": "PR-EVAL-109"
+    },
+    {
+      "opportunity_id": "OPP-110",
+      "account_id": "ACC-009",
+      "name": "员工知识助手评测与第三方接入",
+      "business_unit": "企业运营数字化部",
+      "owner_contact_id": "S-05",
+      "opened_at": "2026-11-09T09:00:00+08:00",
+      "crm_updated_at": "2026-11-18T17:00:00+08:00",
+      "stage": "试点范围评审",
+      "amount_cny": 240000,
+      "amount_basis": "待提交的首期测算",
+      "expected_close_date": "2026-12-28",
+      "expected_close_date_source": "试点申请中，尚未排采购会",
+      "primary_contact_ids": [
+        "C-24",
+        "C-25"
+      ],
+      "description": "期望业务可自主标注、模型低分可归档回归集。要验证集成可行性，避免核心知识库迁移。",
+      "crm_latest_note": "暂无可用的客户样本和评分专家名单。已同意用虚构员工制度先做产品验证。",
+      "po_request_id": "PR-EVAL-110"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "A-101-01",
+      "opportunity_id": "OPP-101",
+      "name": "平台能力演示 v0.1",
+      "status": "已外发",
+      "summary": "演示了离线版本对比和人工评分，未演示从同一线上调用链接到标注、样本和回归结果。"
+    },
+    {
+      "artifact_id": "A-101-02",
+      "opportunity_id": "OPP-101",
+      "name": "部署说明 v0.1",
+      "status": "已外发",
+      "summary": "标注可在约定区域存储；模型端点、诊断日志、备份位置、网络出口栏未填写。"
+    },
+    {
+      "artifact_id": "A-101-03",
+      "opportunity_id": "OPP-101",
+      "name": "评测 PoC 方案 v0.2",
+      "status": "我方草稿",
+      "summary": "客服助手和知识助手均列入范围；有 120 条样本目标，未列样本责任人、参考答案提供人、关键子集或验收记录字段。"
+    },
+    {
+      "artifact_id": "Q-101-R1",
+      "opportunity_id": "OPP-101",
+      "name": "平台全量报价 R1",
+      "status": "已外发，客户未接受",
+      "summary": "首年 486000 元，含年度订阅 360000 元、首次部署与交付 126000 元；覆盖两套应用及专属环境。",
+      "artifact_type": "供应商报价",
+      "amount_cny": 486000,
+      "currency": "CNY"
+    },
+    {
+      "artifact_id": "Q-102-R1",
+      "opportunity_id": "OPP-102",
+      "name": "门店区域试点报价 R1",
+      "status": "已外发，待采购评审",
+      "summary": "168000 元，限华东 12 店、门店制度问答；使用已批准的脱敏样本，托管试点。",
+      "artifact_type": "供应商报价",
+      "amount_cny": 168000,
+      "currency": "CNY"
+    },
+    {
+      "artifact_id": "A-102-01",
+      "opportunity_id": "OPP-102",
+      "name": "60 条门店测试演示记录",
+      "status": "客户同意作为初步演示",
+      "summary": "只含门店制度题；许行尚未指定签字的验收代表。"
+    },
+    {
+      "artifact_id": "A-103-01",
+      "opportunity_id": "OPP-103",
+      "name": "安全问卷 v1",
+      "status": "客户已发，待答复",
+      "summary": "标明日志、备份和模型调用需分开填写；两套环境均要求列网络出口。"
+    },
+    {
+      "artifact_id": "A-104-01",
+      "opportunity_id": "OPP-104",
+      "name": "80 条回放样本清单",
+      "status": "已收到，待验数据",
+      "summary": "样本可用于测试环境；其中 26 条缺工具入参或预期服务标注。"
+    },
+    {
+      "artifact_id": "A-105-01",
+      "opportunity_id": "OPP-105",
+      "name": "提示词回滚演示提纲",
+      "status": "我方草稿",
+      "summary": "准备展示开发、测试和生产标签；目前示例只涵盖语文点评。"
+    },
+    {
+      "artifact_id": "A-106-01",
+      "opportunity_id": "OPP-106",
+      "name": "性能回放与费用口径模板",
+      "status": "双方讨论中",
+      "summary": "拟同负载对比 P95 与每千次模型费用；是否含基础设施和人工支出尚未确认。"
+    },
+    {
+      "artifact_id": "A-107-01",
+      "opportunity_id": "OPP-107",
+      "name": "首年打包报价 R1",
+      "status": "已外发",
+      "summary": "398000 元含软件及实施；邮件里将培训与实施混称“免费交付”，报价单没有该条。",
+      "artifact_type": "供应商报价",
+      "amount_cny": 398000,
+      "currency": "CNY"
+    },
+    {
+      "artifact_id": "A-108-01",
+      "opportunity_id": "OPP-108",
+      "name": "试点范围及结果摘要 v1",
+      "status": "原推动人看过，待新团队确认",
+      "summary": "原范围只含普通退货，跨境和组合活动不在首期；当前摘要没有标出人工接管统计。"
+    },
+    {
+      "artifact_id": "A-109-01",
+      "opportunity_id": "OPP-109",
+      "name": "多人多项目权限演示截图",
+      "status": "已外发，待补说明",
+      "summary": "演示接入账号有组织管理员权限；未展示普通项目成员或客户隔离视角。"
+    },
+    {
+      "artifact_id": "A-110-01",
+      "opportunity_id": "OPP-110",
+      "name": "试点数据清单 v0.1",
+      "status": "客户草案，待批准",
+      "summary": "仅确认虚构员工制度可外发；历史问答及反馈待确认脱敏责任和模型调用方式。"
+    }
+  ],
+  "sales_followups": [
+    {
+      "followup_id": "F-001",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "recorded_at": "2026-11-03T09:20:00+08:00",
+      "channel": "需求访谈",
+      "participant_ids": [
+        "C-01",
+        "C-02",
+        "S-01"
+      ],
+      "note": "平台组下个月要把客服和知识助手纳入统一质量评审。现在链路日志能排错，运营在飞书表格给结果打分，发布前还要找研发重跑。周启屿试用 Langfuse 是想看看调用链、提示词和评测能不能连起来，也想摸清自托管的运维工作量。只用合成数据跑过，未走安全评估。",
+      "artifact_ids": [],
+      "related_feishu_message_ids": [
+        "M-001",
+        "M-002"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-002",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-102",
+      "recorded_at": "2026-11-04T15:20:00+08:00",
+      "channel": "需求访谈",
+      "participant_ids": [
+        "C-05",
+        "C-02",
+        "S-05"
+      ],
+      "note": "许行只想先把华东 12 家门店的制度问答做通。可用已脱敏的门店条目，区域运营有自己的预算与验收。周启屿只帮确认门店端日志字段，不替运营决定采购。",
+      "artifact_ids": [],
+      "related_feishu_message_ids": [],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-003",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "recorded_at": "2026-11-06T16:10:00+08:00",
+      "channel": "产品演示",
+      "participant_ids": [
+        "C-01",
+        "C-02",
+        "S-01",
+        "S-02"
+      ],
+      "note": "看完演示后，沈澄问「你们是把评分表搬进来了，还是本来就能从生产差评回到提示词和那一轮调用？」现场只演示离线对比，没有按他们的一条线上差评串起来。周启屿问已有 OpenTelemetry 和提示词是否需要搬迁，现场答复是回去给字段清单。",
+      "artifact_ids": [
+        "A-101-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-003"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-001"
+      ]
+    },
+    {
+      "followup_id": "F-004",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "recorded_at": "2026-11-09T11:00:00+08:00",
+      "channel": "技术交流",
+      "participant_ids": [
+        "C-02",
+        "S-02"
+      ],
+      "note": "周启屿保留三个选择：继续试 Langfuse、在已有链路和脚本上自研、引入衡准。Langfuse 的合成样本试用里，他们已经在界面点开调用和评测分数。内部预计两名工程师可做第一版，但会挤占年底平台项目。希望在相同样本上比较接入成本、版本回归、人工复核与维护责任。",
+      "artifact_ids": [],
+      "related_feishu_message_ids": [
+        "M-004"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-005",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "recorded_at": "2026-11-11T16:45:00+08:00",
+      "channel": "客户拜访",
+      "participant_ids": [
+        "C-01",
+        "C-03",
+        "S-01"
+      ],
+      "note": "郁宁说平台组可以先比较方案，安全和采购需要各自确认。他可以帮忙引荐安全团队，还没定会议。沈澄负责日常组织，到供应商选型那步还要郁宁召集评审。销售目前主要通过沈澄拿消息。",
+      "artifact_ids": [],
+      "related_feishu_message_ids": [
+        "M-005"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-006",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "recorded_at": "2026-11-12T10:40:00+08:00",
+      "channel": "邮件与飞书群",
+      "participant_ids": [
+        "C-01",
+        "S-01"
+      ],
+      "note": "首版部署说明和报价已发。销售邮件中写「境内存储，预计两周可用」，未区分模型处理、样本存储、标准试用和客户侧部署；记录中没有交付经理确认。",
+      "artifact_ids": [
+        "A-101-02",
+        "Q-101-R1"
+      ],
+      "related_feishu_message_ids": [
+        "M-006",
+        "M-007"
+      ],
+      "source_feishu_message_ids": [
+        "M-006"
+      ],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-007",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-102",
+      "recorded_at": "2026-11-12T14:40:00+08:00",
+      "channel": "商务沟通",
+      "participant_ids": [
+        "C-05",
+        "C-04",
+        "S-05"
+      ],
+      "note": "区域试点报价 16.8 万元，采购登记为 PR-STORE-19，区域预算会排在 12 月上旬。许行同意先做门店样本演示，明确这笔与企业技术部平台选型分别审批。",
+      "artifact_ids": [
+        "Q-102-R1"
+      ],
+      "related_feishu_message_ids": [
+        "M-017",
+        "M-018"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-008",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "recorded_at": "2026-11-13T16:15:00+08:00",
+      "channel": "商务沟通",
+      "participant_ids": [
+        "C-04",
+        "C-01",
+        "S-01"
+      ],
+      "note": "顾苒通过沈澄转述，平台组当前采购测算约 30–35 万元，尚未正式批预算。看到 48.6 万元后问是否把两套应用和专属环境都作为首期必须项。没有收到竞争对手的正式报价。",
+      "artifact_ids": [
+        "Q-101-R1"
+      ],
+      "related_feishu_message_ids": [
+        "M-008",
+        "M-014"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-009",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "recorded_at": "2026-11-16T11:25:00+08:00",
+      "channel": "PoC 对齐",
+      "participant_ids": [
+        "C-01",
+        "C-02",
+        "S-02"
+      ],
+      "note": "客户说可以先收集样本，尚未确认提供人。沈澄想给管理层看可审计报告，周启屿想先确认用现有链路能否重放。草案里没有写高风险子集、报告字段和验收人。客户没有同意草稿范围。",
+      "artifact_ids": [
+        "A-101-03"
+      ],
+      "related_feishu_message_ids": [
+        "M-009",
+        "M-010",
+        "M-015"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-010",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-102",
+      "recorded_at": "2026-11-16T15:40:00+08:00",
+      "channel": "产品演示",
+      "participant_ids": [
+        "C-05",
+        "S-05",
+        "S-02"
+      ],
+      "note": "展示 60 条门店制度题，许行希望验收看错引规章能否人工复核。区域试点仍需提供门店账号名单与验收代表。对方未表示同意扩大到客服或总部知识助手。",
+      "artifact_ids": [
+        "A-102-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-019",
+        "M-020"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-002"
+      ]
+    },
+    {
+      "followup_id": "F-011",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "recorded_at": "2026-11-18T16:30:00+08:00",
+      "channel": "内部商机复盘",
+      "participant_ids": [
+        "S-01",
+        "S-02",
+        "S-03",
+        "S-04"
+      ],
+      "note": "交付查到“两周可用”仅曾用于标准托管试用估算。客户侧部署的基础设施、模型端点和网络范围尚未启动确认。商务表示 48.6 万元是按全量配置，尚未确认首期范围、可接受金额或折扣。部署说明未更新。",
+      "artifact_ids": [
+        "A-101-02",
+        "A-101-03",
+        "Q-101-R1"
+      ],
+      "related_feishu_message_ids": [
+        "M-012",
+        "M-013",
+        "M-014",
+        "M-015",
+        "M-016"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-012",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "recorded_at": "2026-11-18T17:20:00+08:00",
+      "channel": "微信纪要录入 CRM",
+      "participant_ids": [
+        "C-01",
+        "S-01"
+      ],
+      "note": "沈澄确认 19 日安排复盘，请销售准备能复现的案例演示、报告样例和报价拆分。郁宁是否到会未确认，安全团队还未进群。",
+      "artifact_ids": [
+        "A-101-01",
+        "A-101-03",
+        "Q-101-R1"
+      ],
+      "related_feishu_message_ids": [
+        "M-011"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-013",
+      "account_id": "ACC-002",
+      "opportunity_id": "OPP-103",
+      "recorded_at": "2026-11-07T14:30:00+08:00",
+      "channel": "业务访谈",
+      "participant_ids": [
+        "C-10",
+        "C-11",
+        "S-01"
+      ],
+      "note": "岑易希望先验证员工只能看到本部门政策，再测旧制度引用。允许先用合成样本看产品，但报告里的来源链必须可打开。",
+      "artifact_ids": [
+        "A-103-01"
+      ],
+      "related_feishu_message_ids": [],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-014",
+      "account_id": "ACC-002",
+      "opportunity_id": "OPP-103",
+      "recorded_at": "2026-11-17T14:30:00+08:00",
+      "channel": "安全沟通",
+      "participant_ids": [
+        "C-10",
+        "C-11",
+        "S-01"
+      ],
+      "note": "温泊指出架构图需标出评审模型调用、备份及运维权限；我方上一张图只画了主应用。会上未允许接真实数据，也未确认安全评审日期。",
+      "artifact_ids": [
+        "A-103-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-021",
+        "M-022"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-003"
+      ]
+    },
+    {
+      "followup_id": "F-015",
+      "account_id": "ACC-003",
+      "opportunity_id": "OPP-104",
+      "recorded_at": "2026-11-09T14:30:00+08:00",
+      "channel": "技术访谈",
+      "participant_ids": [
+        "C-12",
+        "C-13",
+        "S-05"
+      ],
+      "note": "现有方案只能告诉他们“有没有报错”，不能核出用了哪一个工具和线路。客户希望评测逐条返回缺步骤、调错工具和参数错误三种结果。",
+      "artifact_ids": [
+        "A-104-01"
+      ],
+      "related_feishu_message_ids": [],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-016",
+      "account_id": "ACC-003",
+      "opportunity_id": "OPP-104",
+      "recorded_at": "2026-11-18T14:30:00+08:00",
+      "channel": "PoC 样本核对",
+      "participant_ids": [
+        "C-12",
+        "C-13",
+        "S-05"
+      ],
+      "note": "已收到 80 条；其中 26 条缺工具入参或预期服务。平台工程师可以补，但预计这周发布前只能补部分。他还要看到接衡准后能否沿用现有链路 ID。",
+      "artifact_ids": [
+        "A-104-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-023",
+        "M-024"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-004"
+      ]
+    },
+    {
+      "followup_id": "F-017",
+      "account_id": "ACC-004",
+      "opportunity_id": "OPP-105",
+      "recorded_at": "2026-11-06T14:30:00+08:00",
+      "channel": "需求访谈",
+      "participant_ids": [
+        "C-14",
+        "C-15",
+        "S-01"
+      ],
+      "note": "上次数学组改了共享提示词，语文点评也跟着变。客户不清楚平台能否按环境发布、限制生产标签并追到某次运行到底用了哪版。",
+      "artifact_ids": [
+        "A-105-01"
+      ],
+      "related_feishu_message_ids": [],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-018",
+      "account_id": "ACC-004",
+      "opportunity_id": "OPP-105",
+      "recorded_at": "2026-11-16T14:30:00+08:00",
+      "channel": "教研交流",
+      "participant_ids": [
+        "C-14",
+        "C-15",
+        "S-01"
+      ],
+      "note": "章妍不接受用通用“回答有帮助”来评估。希望分段评分，允许教师改判保留理由，暂未确认是否愿意作为正式验收人。",
+      "artifact_ids": [
+        "A-105-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-025",
+        "M-026"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-005"
+      ]
+    },
+    {
+      "followup_id": "F-019",
+      "account_id": "ACC-005",
+      "opportunity_id": "OPP-106",
+      "recorded_at": "2026-11-10T14:30:00+08:00",
+      "channel": "线上演示",
+      "participant_ids": [
+        "C-16",
+        "C-17",
+        "S-05"
+      ],
+      "note": "客户发现慢样本多集中于旧设备，想定位是检索还是生成。现有平均延迟看不出尾部，对方想看逐步骤时间和模型成本分组。",
+      "artifact_ids": [
+        "A-106-01"
+      ],
+      "related_feishu_message_ids": [],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-020",
+      "account_id": "ACC-005",
+      "opportunity_id": "OPP-106",
+      "recorded_at": "2026-11-17T14:30:00+08:00",
+      "channel": "价值复核",
+      "participant_ids": [
+        "C-16",
+        "C-17",
+        "S-05"
+      ],
+      "note": "我方初稿将服务月账单直接写成“模型成本”。凌程要求分开模型费用、资源费用和维护人力，担心换便宜模型后高风险维修回答退化。",
+      "artifact_ids": [
+        "A-106-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-027",
+        "M-028"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-006"
+      ]
+    },
+    {
+      "followup_id": "F-021",
+      "account_id": "ACC-006",
+      "opportunity_id": "OPP-107",
+      "recorded_at": "2026-11-11T14:30:00+08:00",
+      "channel": "竞品评审",
+      "participant_ids": [
+        "C-18",
+        "C-19",
+        "S-01"
+      ],
+      "note": "产品认为 Langfuse 能帮助统一追踪和评测，工程负责人主张沿用内部组件，由一人做简单报表。客户关心跨租户隔离、部署与维护责任，没提供竞品正式报价。",
+      "artifact_ids": [
+        "A-107-01"
+      ],
+      "related_feishu_message_ids": [],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-022",
+      "account_id": "ACC-006",
+      "opportunity_id": "OPP-107",
+      "recorded_at": "2026-11-18T14:30:00+08:00",
+      "channel": "采购电话",
+      "participant_ids": [
+        "C-18",
+        "C-19",
+        "S-01"
+      ],
+      "note": "采购要求首年、续年和一次性交付分别列价，并追问销售邮件的“免费交付”。商议中的预算区间是 28–32 万，预算会尚未通过。",
+      "artifact_ids": [
+        "A-107-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-029",
+        "M-030"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-007"
+      ]
+    },
+    {
+      "followup_id": "F-023",
+      "account_id": "ACC-007",
+      "opportunity_id": "OPP-108",
+      "recorded_at": "2026-11-10T14:30:00+08:00",
+      "channel": "产品电话",
+      "participant_ids": [
+        "C-20",
+        "S-05"
+      ],
+      "note": "原负责人说先做普通退货和重复问题，未同意跨境和活动退款。售后产品想让漏判高风险的样本自动进入人工校准。",
+      "artifact_ids": [
+        "A-108-01"
+      ],
+      "related_feishu_message_ids": [],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-024",
+      "account_id": "ACC-007",
+      "opportunity_id": "OPP-108",
+      "recorded_at": "2026-11-18T15:28:00+08:00",
+      "channel": "联系换人核实",
+      "participant_ids": [
+        "C-20",
+        "S-05"
+      ],
+      "note": "易南絮收到项目，但前任直接和运营总监的承诺没有同步；预算讨论未移交。原下周会已取消，请我方先给一页摘要和量化依据供她向上汇报。",
+      "artifact_ids": [
+        "A-108-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-031",
+        "M-032"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-008"
+      ]
+    },
+    {
+      "followup_id": "F-025",
+      "account_id": "ACC-008",
+      "opportunity_id": "OPP-109",
+      "recorded_at": "2026-11-12T14:30:00+08:00",
+      "channel": "架构访谈",
+      "participant_ids": [
+        "C-22",
+        "C-23",
+        "S-01"
+      ],
+      "note": "杜泉在对比几个工具及现有可观测平台加插件，重点不是追踪从无到有，而是质量评分和审计是否能按客户项目隔离。",
+      "artifact_ids": [
+        "A-109-01"
+      ],
+      "related_feishu_message_ids": [],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-026",
+      "account_id": "ACC-008",
+      "opportunity_id": "OPP-109",
+      "recorded_at": "2026-11-18T15:50:00+08:00",
+      "channel": "材料复核",
+      "participant_ids": [
+        "C-22",
+        "C-23",
+        "S-01"
+      ],
+      "note": "我方发的是组织管理员看板，客户认为普通项目角色也能看其他项目。要求本人切换角色现场确认，并交身份同步和日志留存范围。",
+      "artifact_ids": [
+        "A-109-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-033",
+        "M-034"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-009"
+      ]
+    },
+    {
+      "followup_id": "F-027",
+      "account_id": "ACC-009",
+      "opportunity_id": "OPP-110",
+      "recorded_at": "2026-11-13T14:30:00+08:00",
+      "channel": "试点摸排",
+      "participant_ids": [
+        "C-24",
+        "C-25",
+        "S-05"
+      ],
+      "note": "客户想先验证业务能否给答案打分和做复核。知识库迁移不在范围，希望从兼容接口接入助手已有输出。",
+      "artifact_ids": [
+        "A-110-01"
+      ],
+      "related_feishu_message_ids": [],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": []
+    },
+    {
+      "followup_id": "F-028",
+      "account_id": "ACC-009",
+      "opportunity_id": "OPP-110",
+      "recorded_at": "2026-11-18T16:45:00+08:00",
+      "channel": "数据审批沟通",
+      "participant_ids": [
+        "C-24",
+        "C-25",
+        "S-05"
+      ],
+      "note": "我方材料把“带员工标识的历史问答”写作首批样本；数据治理表示尚未批准使用，只能先用虚构制度。客户未指定谁提供正确答案。",
+      "artifact_ids": [
+        "A-110-01"
+      ],
+      "related_feishu_message_ids": [
+        "M-035",
+        "M-036"
+      ],
+      "source_feishu_message_ids": [],
+      "related_feishu_meeting_ids": [
+        "MTG-010"
+      ]
+    }
+  ],
+  "feishu_chats": [
+    {
+      "chat_id": "G-01",
+      "chat_name": "远岚 × 衡准｜企业 AI 平台评估",
+      "default_opportunity_id": "OPP-101",
+      "participant_ids": [
+        "C-01",
+        "C-02",
+        "C-03",
+        "S-01",
+        "S-02"
+      ],
+      "opportunity_ids": [
+        "OPP-101"
+      ],
+      "account_id": "ACC-001"
+    },
+    {
+      "chat_id": "G-02",
+      "chat_name": "衡准内部｜远岚商机推进",
+      "default_opportunity_id": "OPP-101",
+      "participant_ids": [
+        "S-01",
+        "S-02",
+        "S-03",
+        "S-04",
+        "S-05"
+      ],
+      "opportunity_ids": [
+        "OPP-101",
+        "OPP-102"
+      ],
+      "account_id": "ACC-001"
+    },
+    {
+      "chat_id": "G-03",
+      "chat_name": "远岚华东门店｜试点评估",
+      "default_opportunity_id": "OPP-102",
+      "participant_ids": [
+        "C-05",
+        "C-04",
+        "C-02",
+        "S-05",
+        "S-02"
+      ],
+      "opportunity_ids": [
+        "OPP-102"
+      ],
+      "account_id": "ACC-001"
+    },
+    {
+      "chat_id": "G-04",
+      "chat_name": "瀚河银行 × 衡准｜内部政策助手评测与审计",
+      "default_opportunity_id": "OPP-103",
+      "participant_ids": [
+        "C-10",
+        "C-11",
+        "S-01"
+      ],
+      "opportunity_ids": [
+        "OPP-103"
+      ],
+      "account_id": "ACC-002"
+    },
+    {
+      "chat_id": "G-05",
+      "chat_name": "峰桥物流 × 衡准｜调度 Agent 工具调用回归",
+      "default_opportunity_id": "OPP-104",
+      "participant_ids": [
+        "C-12",
+        "C-13",
+        "S-05"
+      ],
+      "opportunity_ids": [
+        "OPP-104"
+      ],
+      "account_id": "ACC-003"
+    },
+    {
+      "chat_id": "G-06",
+      "chat_name": "栖光教育 × 衡准｜作业点评助手提示词与发布治理",
+      "default_opportunity_id": "OPP-105",
+      "participant_ids": [
+        "C-14",
+        "C-15",
+        "S-01"
+      ],
+      "opportunity_ids": [
+        "OPP-105"
+      ],
+      "account_id": "ACC-004"
+    },
+    {
+      "chat_id": "G-07",
+      "chat_name": "立衡工业 × 衡准｜维修助手性能和模型成本治理",
+      "default_opportunity_id": "OPP-106",
+      "participant_ids": [
+        "C-16",
+        "C-17",
+        "S-05"
+      ],
+      "opportunity_ids": [
+        "OPP-106"
+      ],
+      "account_id": "ACC-005"
+    },
+    {
+      "chat_id": "G-08",
+      "chat_name": "安途软件 × 衡准｜多租户客服 Copilot 评测平台选型",
+      "default_opportunity_id": "OPP-107",
+      "participant_ids": [
+        "C-18",
+        "C-19",
+        "S-01"
+      ],
+      "opportunity_ids": [
+        "OPP-107"
+      ],
+      "account_id": "ACC-006"
+    },
+    {
+      "chat_id": "G-09",
+      "chat_name": "清栈电商 × 衡准｜会员售后助手小范围回归",
+      "default_opportunity_id": "OPP-108",
+      "participant_ids": [
+        "C-20",
+        "C-21",
+        "S-05"
+      ],
+      "opportunity_ids": [
+        "OPP-108"
+      ],
+      "account_id": "ACC-007"
+    },
+    {
+      "chat_id": "G-10",
+      "chat_name": "雁栖云服 × 衡准｜运维助手跨项目评测与复核",
+      "default_opportunity_id": "OPP-109",
+      "participant_ids": [
+        "C-22",
+        "C-23",
+        "S-01"
+      ],
+      "opportunity_ids": [
+        "OPP-109"
+      ],
+      "account_id": "ACC-008"
+    },
+    {
+      "chat_id": "G-11",
+      "chat_name": "山序健康服务 × 衡准｜员工知识助手评测与第三方接入",
+      "default_opportunity_id": "OPP-110",
+      "participant_ids": [
+        "C-24",
+        "C-25",
+        "S-05"
+      ],
+      "opportunity_ids": [
+        "OPP-110"
+      ],
+      "account_id": "ACC-009"
+    }
+  ],
+  "feishu_messages": [
+    {
+      "message_id": "M-001",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-03T09:48:00+08:00",
+      "author_id": "C-02",
+      "text": "我们不是从零做观测。昨天把一段合成的多轮客服链路接到 Langfuse，调用点开能看到步骤和分数。我主要想比较后面做回归、拉专家标注、以及自托管要多少人维护。",
+      "artifact_ids": []
+    },
+    {
+      "message_id": "M-002",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-03T10:03:00+08:00",
+      "author_id": "C-01",
+      "text": "我更缺的是发布会上能给负责人看的东西。研发说新版本更好，我需要知道哪一批问题有改善、哪一批还不能放。",
+      "artifact_ids": []
+    },
+    {
+      "message_id": "M-003",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-06T16:40:00+08:00",
+      "author_id": "C-01",
+      "text": "今天演示我只看到了两列分数和人工打分。能否下次用一条带点踩的真实流程示意，从原话、哪次调用一直点到回归结果？",
+      "artifact_ids": [
+        "A-101-01"
+      ]
+    },
+    {
+      "message_id": "M-004",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-09T11:25:00+08:00",
+      "author_id": "C-02",
+      "text": "我也可以让同事写一版自研，把日志、Python 评分和现有看板接上。先看你们能替我们少维护哪些东西。现有 OTEL 我们不想为了 PoC 全重接。",
+      "artifact_ids": []
+    },
+    {
+      "message_id": "M-005",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-11T17:01:00+08:00",
+      "author_id": "C-03",
+      "text": "先让沈澄收一版方案。我可以帮约安全，但别把我这句写成生产环境批准。采购也要自己审。",
+      "artifact_ids": []
+    },
+    {
+      "message_id": "M-006",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-12T10:25:00+08:00",
+      "author_id": "S-01",
+      "text": "先把报价和部署说明发过来。数据放境内就不会出境，两周应该就能用，我让交付同事随后补充。",
+      "artifact_ids": [
+        "A-101-02",
+        "Q-101-R1"
+      ]
+    },
+    {
+      "message_id": "M-007",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-12T11:09:00+08:00",
+      "author_id": "C-02",
+      "text": "“两周能用”是给我一份样本报告，还是我们能跑自己环境？评审模型调用走哪边？说明书那两栏我没找到。",
+      "artifact_ids": [
+        "A-101-02"
+      ]
+    },
+    {
+      "message_id": "M-008",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-13T16:22:00+08:00",
+      "author_id": "C-01",
+      "text": "采购让我问下，48.6 万是首年全套吗？我们这边做的测算在 30–35 万，没过会。两套应用和专属环境能不能拆开聊？",
+      "artifact_ids": [
+        "Q-101-R1"
+      ]
+    },
+    {
+      "message_id": "M-009",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-16T11:46:00+08:00",
+      "author_id": "C-02",
+      "text": "先别把 120 条写成我承诺给。我们已有的导出只有输入输出和少量步骤字段。参考答案得找业务，现在哪条是异议复核也未定。",
+      "artifact_ids": [
+        "A-101-03"
+      ]
+    },
+    {
+      "message_id": "M-010",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-16T12:01:00+08:00",
+      "author_id": "C-01",
+      "text": "评审会上希望展示“哪次跑的、哪版标准、谁改过分”。具体审计字段我得等安全团队参加再确认。",
+      "artifact_ids": []
+    },
+    {
+      "message_id": "M-011",
+      "chat_id": "G-01",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-18T17:10:00+08:00",
+      "author_id": "C-01",
+      "text": "明天见面先带一条可追溯演示、脱敏报告样例、报价拆分方案。郁总能不能出席我还没收到确认。",
+      "artifact_ids": [
+        "A-101-01",
+        "A-101-03",
+        "Q-101-R1"
+      ]
+    },
+    {
+      "message_id": "M-012",
+      "chat_id": "G-02",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-12T11:18:00+08:00",
+      "author_id": "S-03",
+      "text": "我没确认过客户侧两周。两周是拿到获批样本、标准托管环境可用时的试用窗口估算。客户侧的网段、模型端点、备份和运维权限都没拿到。",
+      "artifact_ids": [
+        "A-101-02"
+      ]
+    },
+    {
+      "message_id": "M-013",
+      "chat_id": "G-02",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-12T11:36:00+08:00",
+      "author_id": "S-02",
+      "text": "外发说明只写了存储区域。模型端点和诊断日志没画在图里，按当前材料没法回答客户数据会不会跨边界。",
+      "artifact_ids": [
+        "A-101-02"
+      ]
+    },
+    {
+      "message_id": "M-014",
+      "chat_id": "G-02",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-13T16:48:00+08:00",
+      "author_id": "S-04",
+      "text": "48.6 万按两套应用+专属环境首年估。35 万我只能记录成对方测算上沿，没人答应按这个价成交。范围确定前我不会发 R2。",
+      "artifact_ids": [
+        "Q-101-R1"
+      ]
+    },
+    {
+      "message_id": "M-015",
+      "chat_id": "G-02",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-16T13:05:00+08:00",
+      "author_id": "S-02",
+      "text": "PoC 草稿里我还没拿到验收人和人工标注人；先不要把“120 条”报成排期。现有演示也没覆盖线上调用转样本和分歧复核。",
+      "artifact_ids": [
+        "A-101-03"
+      ]
+    },
+    {
+      "message_id": "M-016",
+      "chat_id": "G-02",
+      "opportunity_id": "OPP-101",
+      "sent_at": "2026-11-18T16:18:00+08:00",
+      "author_id": "S-01",
+      "text": "我之前在群里把“存储在境内”讲成了“数据不出去”，也把托管试用说成了两周就能用。明天需要按交付的最新口径重说，客户还等我们回复。",
+      "artifact_ids": [
+        "A-101-02"
+      ]
+    },
+    {
+      "message_id": "M-017",
+      "chat_id": "G-02",
+      "opportunity_id": "OPP-102",
+      "sent_at": "2026-11-18T16:23:00+08:00",
+      "author_id": "S-05",
+      "text": "顾苒说 12 月上旬区域预算会，讲的是华东门店这笔。平台组是另一个采购编号，别把我这边的 16.8 万和排期带到总部商机。",
+      "artifact_ids": [
+        "Q-102-R1"
+      ]
+    },
+    {
+      "message_id": "M-018",
+      "chat_id": "G-03",
+      "opportunity_id": "OPP-102",
+      "sent_at": "2026-11-12T15:09:00+08:00",
+      "author_id": "C-04",
+      "text": "门店试点走 PR-STORE-19，16.8 万我只登记为供应商原报，区域预算会还不算审批结果。",
+      "artifact_ids": [
+        "Q-102-R1"
+      ]
+    },
+    {
+      "message_id": "M-019",
+      "chat_id": "G-03",
+      "opportunity_id": "OPP-102",
+      "sent_at": "2026-11-16T16:00:00+08:00",
+      "author_id": "C-05",
+      "text": "今天 60 条题先做演示够用了。正式验收谁来签我还要问区域，不保证这 60 条就是正式验收集。",
+      "artifact_ids": [
+        "A-102-01"
+      ]
+    },
+    {
+      "message_id": "M-020",
+      "chat_id": "G-03",
+      "opportunity_id": "OPP-102",
+      "sent_at": "2026-11-18T16:02:00+08:00",
+      "author_id": "S-05",
+      "text": "我在等门店账号名单和验收代表。这个演示用托管试点的获批脱敏材料，不涉及总部平台的专属环境。",
+      "artifact_ids": [
+        "A-102-01",
+        "Q-102-R1"
+      ]
+    },
+    {
+      "message_id": "M-021",
+      "chat_id": "G-04",
+      "opportunity_id": "OPP-103",
+      "sent_at": "2026-11-17T15:10:00+08:00",
+      "author_id": "C-11",
+      "text": "客户安全端已经有模板。模型在哪里跑、备份去哪、运维能不能看到输入，三项各一行给我。",
+      "artifact_ids": [
+        "A-103-01"
+      ]
+    },
+    {
+      "message_id": "M-022",
+      "chat_id": "G-04",
+      "opportunity_id": "OPP-103",
+      "sent_at": "2026-11-17T15:25:00+08:00",
+      "author_id": "S-01",
+      "text": "收到。现有图只覆盖主应用，我协调交付把模型端点、备份和运维路径补齐，再约您审核。",
+      "artifact_ids": [
+        "A-103-01"
+      ]
+    },
+    {
+      "message_id": "M-023",
+      "chat_id": "G-05",
+      "opportunity_id": "OPP-104",
+      "sent_at": "2026-11-18T15:10:00+08:00",
+      "author_id": "C-13",
+      "text": "我们要做的第一轮是对同一条调度指令比两个版本。工具名字有时能采到，入参不都有，别到时把这些判成模型失败。",
+      "artifact_ids": [
+        "A-104-01"
+      ]
+    },
+    {
+      "message_id": "M-024",
+      "chat_id": "G-05",
+      "opportunity_id": "OPP-104",
+      "sent_at": "2026-11-18T15:25:00+08:00",
+      "author_id": "S-05",
+      "text": "我先标出可判定字段，验收报告会留一项“数据不足”。如要比较工具入参，得先有预期值和实际调用。",
+      "artifact_ids": [
+        "A-104-01"
+      ]
+    },
+    {
+      "message_id": "M-025",
+      "chat_id": "G-06",
+      "opportunity_id": "OPP-105",
+      "sent_at": "2026-11-16T15:10:00+08:00",
+      "author_id": "C-15",
+      "text": "语文给的是引导，数学还要核算式。别拿同一个 judge 一路打下去，我需要看两组标准能不能独立维护。",
+      "artifact_ids": [
+        "A-105-01"
+      ]
+    },
+    {
+      "message_id": "M-026",
+      "chat_id": "G-06",
+      "opportunity_id": "OPP-105",
+      "sent_at": "2026-11-16T15:25:00+08:00",
+      "author_id": "S-01",
+      "text": "下次带两套独立评分规则，再演示改测试标签时生产标签是否保持原样。",
+      "artifact_ids": [
+        "A-105-01"
+      ]
+    },
+    {
+      "message_id": "M-027",
+      "chat_id": "G-07",
+      "opportunity_id": "OPP-106",
+      "sent_at": "2026-11-17T15:10:00+08:00",
+      "author_id": "C-17",
+      "text": "你们说的每千次调用成本，是只算模型 token，还是也算我们那套检索集群？另外请带上同一批高风险例子。",
+      "artifact_ids": [
+        "A-106-01"
+      ]
+    },
+    {
+      "message_id": "M-028",
+      "chat_id": "G-07",
+      "opportunity_id": "OPP-106",
+      "sent_at": "2026-11-17T15:25:00+08:00",
+      "author_id": "S-05",
+      "text": "这次先按同批输入回放 P95 和模型用量；检索集群和复核工时单列，质量结果一起交。",
+      "artifact_ids": [
+        "A-106-01"
+      ]
+    },
+    {
+      "message_id": "M-029",
+      "chat_id": "G-08",
+      "opportunity_id": "OPP-107",
+      "sent_at": "2026-11-18T15:10:00+08:00",
+      "author_id": "C-19",
+      "text": "39.8 万那个包请拆开。邮件说免费交付，报价单里又有实施服务，我不能按两种说法一起审。",
+      "artifact_ids": [
+        "A-107-01"
+      ]
+    },
+    {
+      "message_id": "M-030",
+      "chat_id": "G-08",
+      "opportunity_id": "OPP-107",
+      "sent_at": "2026-11-18T15:25:00+08:00",
+      "author_id": "S-01",
+      "text": "按商务审批为准。我会把软件、实施、培训分别列清，再按客户确认的租户范围发正式报价。",
+      "artifact_ids": [
+        "A-107-01"
+      ]
+    },
+    {
+      "message_id": "M-031",
+      "chat_id": "G-09",
+      "opportunity_id": "OPP-108",
+      "sent_at": "2026-11-18T15:40:00+08:00",
+      "author_id": "C-20",
+      "text": "我刚接项目。这周我只能确认样本和质检角色，易总还没看过这套东西，也没答应把退款场景放进本期。",
+      "artifact_ids": [
+        "A-108-01"
+      ]
+    },
+    {
+      "message_id": "M-032",
+      "chat_id": "G-09",
+      "opportunity_id": "OPP-108",
+      "sent_at": "2026-11-18T15:55:00+08:00",
+      "author_id": "S-05",
+      "text": "我会把已看过的结果、仍待确认的范围和需要易总判断的问题写成一页，再和你确认会议。",
+      "artifact_ids": [
+        "A-108-01"
+      ]
+    },
+    {
+      "message_id": "M-033",
+      "chat_id": "G-10",
+      "opportunity_id": "OPP-109",
+      "sent_at": "2026-11-18T16:05:00+08:00",
+      "author_id": "C-23",
+      "text": "截图里所有项目都在一页。我们需要知道项目成员看到什么、管理员看到什么、员工离职后何时收回。",
+      "artifact_ids": [
+        "A-109-01"
+      ]
+    },
+    {
+      "message_id": "M-034",
+      "chat_id": "G-10",
+      "opportunity_id": "OPP-109",
+      "sent_at": "2026-11-18T16:17:00+08:00",
+      "author_id": "S-01",
+      "text": "那张是组织管理员账号，我补普通项目角色、管理员角色和权限变更记录的演示。同步范围请交付按客户身份系统确认。",
+      "artifact_ids": [
+        "A-109-01"
+      ]
+    },
+    {
+      "message_id": "M-035",
+      "chat_id": "G-11",
+      "opportunity_id": "OPP-110",
+      "sent_at": "2026-11-18T16:50:00+08:00",
+      "author_id": "C-25",
+      "text": "这批真实历史问答还不准外发；联系人字段、原话和打分记录要各自确认。演示先使用我们双方都认可的虚构制度。",
+      "artifact_ids": [
+        "A-110-01"
+      ]
+    },
+    {
+      "message_id": "M-036",
+      "chat_id": "G-11",
+      "opportunity_id": "OPP-110",
+      "sent_at": "2026-11-18T17:00:00+08:00",
+      "author_id": "S-05",
+      "text": "会把现有材料中的首批样本承诺修正。真实数据要先有批准范围和责任人，再讨论接入与回归。",
+      "artifact_ids": [
+        "A-110-01"
+      ]
+    }
+  ],
+  "feishu_meetings": [
+    {
+      "meeting_id": "MTG-001",
+      "title": "平台产品演示与现有链路接入讨论",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-101",
+      "start_at": "2026-11-06T15:35:00+08:00",
+      "end_at": "2026-11-06T16:03:00+08:00",
+      "participant_ids": [
+        "C-01",
+        "C-02",
+        "S-01",
+        "S-02"
+      ],
+      "related_followup_ids": [
+        "F-003"
+      ],
+      "related_artifact_ids": [
+        "A-101-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-001-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-01",
+          "text": "我们客服组按月汇报质量，我想拿一条线上点踩为例，看原话、调用链、当时版本和改完后的回归结果。"
+        },
+        {
+          "excerpt_id": "MTG-001-S02",
+          "offset_seconds": 501,
+          "speaker_id": "S-02",
+          "text": "今天只演示了离线对比和人工评分。线上记录可以接进来，但要先看你们实际采了哪些步骤。"
+        },
+        {
+          "excerpt_id": "MTG-001-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "C-02",
+          "text": "我们能导出一小段 OpenTelemetry 原始样例。旧流程里哪个版本用了什么提示词，没有保证每条都带。先给我字段清单。"
+        }
+      ]
+    },
+    {
+      "meeting_id": "MTG-002",
+      "title": "华东 12 店制度问答演示",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-001",
+      "opportunity_id": "OPP-102",
+      "start_at": "2026-11-16T15:05:00+08:00",
+      "end_at": "2026-11-16T15:33:00+08:00",
+      "participant_ids": [
+        "C-05",
+        "S-05",
+        "S-02"
+      ],
+      "related_followup_ids": [
+        "F-010"
+      ],
+      "related_artifact_ids": [
+        "A-102-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-002-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-05",
+          "text": "先看华东十二家店。今天这六十道题可用来演示错引制度后怎么转人工；签字的人我还没定。"
+        },
+        {
+          "excerpt_id": "MTG-002-S02",
+          "offset_seconds": 501,
+          "speaker_id": "S-02",
+          "text": "我把来源规章和人工复核记录放在报告里。这次按托管试点做，样本范围就是刚才确认的已脱敏制度。"
+        },
+        {
+          "excerpt_id": "MTG-002-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "S-05",
+          "text": "我会把验收代表和账号名单记在区域试点。采购费用继续走华东对应的采购号。"
+        }
+      ]
+    },
+    {
+      "meeting_id": "MTG-003",
+      "title": "客户侧网络边界与安全问卷评审",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-002",
+      "opportunity_id": "OPP-103",
+      "start_at": "2026-11-17T13:55:00+08:00",
+      "end_at": "2026-11-17T14:23:00+08:00",
+      "participant_ids": [
+        "C-10",
+        "C-11",
+        "S-01"
+      ],
+      "related_followup_ids": [
+        "F-014"
+      ],
+      "related_artifact_ids": [
+        "A-103-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-003-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-10",
+          "text": "我们先验证跨部门的问题会不会答出另一部门的制度。可以用合成样本演示，不代表允许导入真实记录。"
+        },
+        {
+          "excerpt_id": "MTG-003-S02",
+          "offset_seconds": 501,
+          "speaker_id": "C-11",
+          "text": "我只在图上找到了主应用和样本库。请把评审模型、日志备份及运维入口都标上，我才知道安全组要看什么。"
+        },
+        {
+          "excerpt_id": "MTG-003-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "S-01",
+          "text": "这张图暂时只能用于说明范围，模型端点和备份由交付补充。今天先收集问题，下一次评审时间还要等贵方。"
+        }
+      ]
+    },
+    {
+      "meeting_id": "MTG-004",
+      "title": "调度 Agent 回放样本与评分规则复盘",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-003",
+      "opportunity_id": "OPP-104",
+      "start_at": "2026-11-18T13:55:00+08:00",
+      "end_at": "2026-11-18T14:23:00+08:00",
+      "participant_ids": [
+        "C-12",
+        "C-13",
+        "S-05"
+      ],
+      "related_followup_ids": [
+        "F-016"
+      ],
+      "related_artifact_ids": [
+        "A-104-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-004-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-12",
+          "text": "能不能把工具调用错、参数错、没有数据可判分开？调度员要知道退回研发还是补样本。"
+        },
+        {
+          "excerpt_id": "MTG-004-S02",
+          "offset_seconds": 501,
+          "speaker_id": "C-13",
+          "text": "八十条里有二十六条拿不到实际入参或预期服务。我可以补，但这周发布之前未必能补齐。"
+        },
+        {
+          "excerpt_id": "MTG-004-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "S-05",
+          "text": "回放结果先验证现有链路 ID 能不能对应，并把缺字段的样本单独列出来。正式通过条件请你们确认后再定。"
+        }
+      ]
+    },
+    {
+      "meeting_id": "MTG-005",
+      "title": "教学评测标准和提示词变更讨论",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-004",
+      "opportunity_id": "OPP-105",
+      "start_at": "2026-11-16T13:55:00+08:00",
+      "end_at": "2026-11-16T14:23:00+08:00",
+      "participant_ids": [
+        "C-14",
+        "C-15",
+        "S-01"
+      ],
+      "related_followup_ids": [
+        "F-018"
+      ],
+      "related_artifact_ids": [
+        "A-105-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-005-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-14",
+          "text": "数学组上次改了共享提示词，语文点评也受影响。我们要看测试环境调整后，生产版本能不能维持，以及能否追到某次运行。"
+        },
+        {
+          "excerpt_id": "MTG-005-S02",
+          "offset_seconds": 501,
+          "speaker_id": "C-15",
+          "text": "语文看有没有有效引导，数学还要核算变形是否成立。谁是验收人我得回教研会上讨论。"
+        },
+        {
+          "excerpt_id": "MTG-005-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "S-01",
+          "text": "下一轮带两套评分标准和生产标签回滚演示。我们先检验分环境发布，正式评分维度等教研确认。"
+        }
+      ]
+    },
+    {
+      "meeting_id": "MTG-006",
+      "title": "维修助手性能和费用口径复核",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-005",
+      "opportunity_id": "OPP-106",
+      "start_at": "2026-11-17T13:55:00+08:00",
+      "end_at": "2026-11-17T14:23:00+08:00",
+      "participant_ids": [
+        "C-16",
+        "C-17",
+        "S-05"
+      ],
+      "related_followup_ids": [
+        "F-020"
+      ],
+      "related_artifact_ids": [
+        "A-106-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-006-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-16",
+          "text": "维修班组主要抱怨旧设备型号的结果慢。平均耗时看着没事，但有些人在现场要等很久。"
+        },
+        {
+          "excerpt_id": "MTG-006-S02",
+          "offset_seconds": 501,
+          "speaker_id": "C-17",
+          "text": "这份演示把模型费用和检索资源计在一块了。相同输入、相同负载跑两版，把 P95、模型计费、基础设施分开给。"
+        },
+        {
+          "excerpt_id": "MTG-006-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "S-05",
+          "text": "回放里的高风险问题继续跑评测。省下的模型费用单独列，确认质量合格以前不报生产净收益。"
+        }
+      ]
+    },
+    {
+      "meeting_id": "MTG-007",
+      "title": "多租户方案首年报价澄清",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-006",
+      "opportunity_id": "OPP-107",
+      "start_at": "2026-11-18T13:55:00+08:00",
+      "end_at": "2026-11-18T14:23:00+08:00",
+      "participant_ids": [
+        "C-18",
+        "C-19",
+        "S-01"
+      ],
+      "related_followup_ids": [
+        "F-022"
+      ],
+      "related_artifact_ids": [
+        "A-107-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-007-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-19",
+          "text": "39.8 万报价单写有实施，上一封邮件写免费交付。培训和首次环境支持到底包含在哪，采购没法用现在这两份去审。"
+        },
+        {
+          "excerpt_id": "MTG-007-S02",
+          "offset_seconds": 501,
+          "speaker_id": "C-18",
+          "text": "研发还在看能不能用已有开源组件加自研报表。我们得先对齐租户隔离和维护责任，再看两边的费用。"
+        },
+        {
+          "excerpt_id": "MTG-007-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "S-01",
+          "text": "报价我按软件和一次性实施拆给商务确认。折扣和免费范围都还没批，今天不改正式报价。"
+        }
+      ]
+    },
+    {
+      "meeting_id": "MTG-008",
+      "title": "售后助手项目交接复盘",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-007",
+      "opportunity_id": "OPP-108",
+      "start_at": "2026-11-18T14:53:00+08:00",
+      "end_at": "2026-11-18T15:21:00+08:00",
+      "participant_ids": [
+        "C-20",
+        "S-05"
+      ],
+      "related_followup_ids": [
+        "F-024"
+      ],
+      "related_artifact_ids": [
+        "A-108-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-008-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-20",
+          "text": "前任留下的是普通退货。我今天可以接收已有验证结果，但暂时没法代表部门说跨境退款也放进去。"
+        },
+        {
+          "excerpt_id": "MTG-008-S02",
+          "offset_seconds": 501,
+          "speaker_id": "C-20",
+          "text": "我还要向易总汇报，大促后的项目都在一起排优先级。请先给我能用于汇报的量化结果，尤其是人工接管。"
+        },
+        {
+          "excerpt_id": "MTG-008-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "S-05",
+          "text": "现有摘要没写人工接管统计和原用例边界。我补一版带说明的材料给你们，复会时间先保留待确认。"
+        }
+      ]
+    },
+    {
+      "meeting_id": "MTG-009",
+      "title": "跨项目权限和审计导出审阅",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-008",
+      "opportunity_id": "OPP-109",
+      "start_at": "2026-11-18T15:15:00+08:00",
+      "end_at": "2026-11-18T15:43:00+08:00",
+      "participant_ids": [
+        "C-22",
+        "C-23",
+        "S-01"
+      ],
+      "related_followup_ids": [
+        "F-026"
+      ],
+      "related_artifact_ids": [
+        "A-109-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-009-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-22",
+          "text": "我们要证明每个客户项目的普通成员只能查看自己项目，最好用两边账号现场切一次。"
+        },
+        {
+          "excerpt_id": "MTG-009-S02",
+          "offset_seconds": 501,
+          "speaker_id": "C-23",
+          "text": "截图右上角写的是选择项目，但这张总览几个项目都在一起。我还需要知道身份系统关停人员后，原项目授权何时撤销。"
+        },
+        {
+          "excerpt_id": "MTG-009-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "S-01",
+          "text": "截图来自组织管理员账号。我下面补普通项目成员对照，再核身份同步和审计导出支持的字段。"
+        }
+      ]
+    },
+    {
+      "meeting_id": "MTG-010",
+      "title": "员工知识助手试点样本准入讨论",
+      "platform": "飞书会议（模拟）",
+      "account_id": "ACC-009",
+      "opportunity_id": "OPP-110",
+      "start_at": "2026-11-18T16:10:00+08:00",
+      "end_at": "2026-11-18T16:38:00+08:00",
+      "participant_ids": [
+        "C-24",
+        "C-25",
+        "S-05"
+      ],
+      "related_followup_ids": [
+        "F-028"
+      ],
+      "related_artifact_ids": [
+        "A-110-01"
+      ],
+      "transcript_excerpt": [
+        {
+          "excerpt_id": "MTG-010-S01",
+          "offset_seconds": 135,
+          "speaker_id": "C-24",
+          "text": "我们希望保留知识库，先从兼容接口送一批已有输出，业务同事能看懂结果就行。"
+        },
+        {
+          "excerpt_id": "MTG-010-S02",
+          "offset_seconds": 501,
+          "speaker_id": "C-25",
+          "text": "客户原话和人员标识没批准出环境。首轮只能用虚构员工制度，真实数据和标注责任人另确认。"
+        },
+        {
+          "excerpt_id": "MTG-010-S03",
+          "offset_seconds": 1164,
+          "speaker_id": "S-05",
+          "text": "我方把历史问答写进了初稿，我会修订为分阶段。下一次会先按虚构制度验证打分和复核。"
+        }
+      ]
+    }
+  ]
+}
