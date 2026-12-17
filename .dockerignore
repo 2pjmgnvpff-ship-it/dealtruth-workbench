@@ -1,0 +1,15 @@
+.git
+.gitignore
+.next
+.next-dev
+.agy-sandbox
+node_modules
+data
+docs
+scripts
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+tsconfig.tsbuildinfo

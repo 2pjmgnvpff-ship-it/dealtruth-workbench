@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: dealtruth-workbench
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci --no-audit --no-fund && npm run build
+    startCommand: npx next start -H 0.0.0.0 -p ${PORT:-3000}
+    healthCheckPath: /api/llm/status
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: LLM_DEFAULT_PROVIDER
+        value: openai-compatible
+      - key: DATABASE_URL
+        value: libsql://dealtruth-workbench-2pjmgnvpff-ship-it.aws-ap-northeast-1.turso.io
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: DEMO_LLM_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: DEMO_LLM_MODEL
+        value: z-ai/glm-5.3:free
+      - key: DEMO_LLM_API_KEY
+        sync: false
+      - key: FALLBACK_LLM_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: FALLBACK_LLM_MODEL
+        value: gemini-3-flash-preview
+      - key: FALLBACK_LLM_API_KEY
+        sync: false
+      - key: FALLBACK2_LLM_BASE_URL
+        value: https://api.openuncensored.com/v1
+      - key: FALLBACK2_LLM_MODEL
+        value: glm-5.3-uncensored
+      - key: FALLBACK2_LLM_API_KEY
+        sync: false

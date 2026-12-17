@@ -272,10 +272,17 @@ export async function invokeStructuredLlm<T>(
 
   const backupConfigs = resolveBackupLlmConfigs(config);
   const overallStartMs = Date.now();
-  // 在 Vercel Serverless 60s 预算下，若有云端备用通道则为主通道留足切换余量
+  // 在 Vercel Serverless 60s 预算下为主通道留足切换余量；在完整 Node/Docker 容器中允许更充裕推理时长
   const hasCloudBackup = backupConfigs.some((b) => b.provider === 'openai-compatible');
   const primaryTimeoutMs =
-    params.timeoutMs ?? (config.provider === 'openai-compatible' ? (hasCloudBackup ? 36000 : 48000) : undefined);
+    params.timeoutMs ??
+    (config.provider === 'openai-compatible'
+      ? process.env.VERCEL
+        ? hasCloudBackup
+          ? 36000
+          : 48000
+        : 55000
+      : undefined);
 
   let primaryError: LlmGatewayError | null = null;
 
